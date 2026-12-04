@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MZConsulting92 — Matias Zafatle, MBA | eCommerce Analytics & Automated Reporting Engineering</title>
+  <meta name="description" content="Matias Zafatle, MBA — Independent eCommerce Analytics (GA4, Adobe Analytics, GTM) & Automated Reporting Engineering (BigQuery, dbt, Looker, Tableau) in Miami, FL." />
+  <link rel="canonical" href="https://mzconsulting92.com/" />
+  <meta property="og:title" content="MZConsulting92 — eCommerce Analytics & Automated Reporting Engineering" />
+  <meta property="og:description" content="Turning messy eCommerce telemetry and manual spreadsheets into governed, automated revenue and margin clarity." />
+  <meta property="og:url" content="https://mzconsulting92.com/" />
+  <meta property="og:type" content="website" />
+  <script>
+    // Default to Light Mode unless user explicitly saved 'dark'
+    (function () {
+      try {
+        const saved = localStorage.getItem('mz_theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .hero-grid {
+      background-color: #faf9f6;
+      background-image:
+        radial-gradient(at 88% 12%, rgba(13, 148, 136, 0.09) 0px, transparent 52%),
+        radial-gradient(at 12% 85%, rgba(15, 23, 42, 0.05) 0px, transparent 50%),
+        linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    html.dark .hero-grid {
+      background-color: #020617;
+      background-image:
+        radial-gradient(at 88% 12%, rgba(20, 184, 166, 0.14) 0px, transparent 52%),
+        radial-gradient(at 12% 85%, rgba(15, 23, 42, 0.7) 0px, transparent 50%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.55) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+  </style>
+</head>
+<body class="bg-[#faf9f6] dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-teal-700 selection:text-white transition-colors duration-200">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-950/90 backdrop-blur-md border-b border-stone-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="https://mzconsulting92.com/" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-teal-600 text-white flex items-center justify-center font-mono font-bold text-sm tracking-tight group-hover:bg-teal-700 dark:group-hover:bg-teal-500 transition-colors">
+          MZ
+        </div>
+        <div class="leading-tight">
+          <span class="block font-extrabold text-slate-900 dark:text-white tracking-tight text-base">MZConsulting92</span>
+          <span class="block text-[11px] font-medium text-slate-500 dark:text-slate-400" data-i18n="brand_sub">Matias Zafatle, MBA • eCommerce Analytics & BI</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#services" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_services">Services</a>
+        <a href="#work" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_work">Outcomes & Models</a>
+        <a href="#experience" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_experience">About & Track Record</a>
+        <a href="#engagements" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_engagements">Engagements</a>
+        <a href="#contact" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle, Language Switcher & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <!-- Day / Dark Mode Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-900 hover:bg-stone-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+          aria-label="Toggle light and dark theme"
+          data-i18n-title="theme_btn_title"
+          title="Switch to Dark Mode"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="hidden w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-stone-50 dark:bg-slate-900 hover:bg-stone-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
+          aria-label="Toggle language between English and Spanish"
+        >
+          <span class="w-2 h-2 rounded-full bg-teal-600 dark:bg-teal-400"></span>
+          <span id="langBadge">ES / EN</span>
+        </button>
+
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-900 dark:bg-teal-600 hover:bg-teal-700 dark:hover:bg-teal-500 text-white text-xs font-semibold transition-colors"
+          data-i18n="nav_cta"
+        >
+          Start a Scope
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="md:hidden p-2 rounded-lg border border-stone-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-slate-800"
+          aria-label="Open menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium text-slate-700 dark:text-slate-200">
+      <a href="#services" class="block py-2 px-3 rounded-lg hover:bg-stone-50 dark:hover:bg-slate-900" data-i18n="nav_services">Services</a>
+      <a href="#work" class="block py-2 px-3 rounded-lg hover:bg-stone-50 dark:hover:bg-slate-900" data-i18n="nav_work">Outcomes & Models</a>
+      <a href="#experience" class="block py-2 px-3 rounded-lg hover:bg-stone-50 dark:hover:bg-slate-900" data-i18n="nav_experience">About & Track Record</a>
+      <a href="#engagements" class="block py-2 px-3 rounded-lg hover:bg-stone-50 dark:hover:bg-slate-900" data-i18n="nav_engagements">Engagements</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-stone-50 dark:hover:bg-slate-900" data-i18n="nav_contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-grid border-b border-stone-200/80 dark:border-slate-800 pt-12 pb-16 sm:pt-16 sm:pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/70 border border-teal-200/90 dark:border-teal-800/80 text-teal-800 dark:text-teal-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="hero_badge">Principal-Led Practice • Miami, FL • Bilingual EN / ES</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]" data-i18n="hero_title">
+            Stop stitching spreadsheets. Start scaling with <span class="text-teal-700 dark:text-teal-400">trusted eCommerce telemetry</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl" data-i18n="hero_subtitle">
+            I’m <strong>Matias Zafatle, MBA</strong>. Through MZConsulting92, I help DTC brands and growth agencies fix broken GA4, Adobe Analytics, and GTM tracking and automate BigQuery, dbt, Looker, and Tableau pipelines—so you make margin and ad-spend decisions on numbers finance actually trusts.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 dark:bg-teal-600 hover:bg-teal-700 dark:hover:bg-teal-500 text-white font-semibold text-sm shadow-sm transition-all"
+            >
+              <span data-i18n="cta_primary">Request a Project Scope</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a
+              href="#work"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-stone-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-stone-300 dark:border-slate-700 font-semibold text-sm transition-all"
+            >
+              <span data-i18n="cta_secondary_text">Explore Business Outcomes</span>
+            </a>
+          </div>
+
+          <!-- Trust Strip -->
+          <div class="pt-4 border-t border-stone-200/80 dark:border-slate-800 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span data-i18n="trust_1">Direct Senior Execution (No Junior Handoffs)</span>
+            <span>•</span>
+            <span data-i18n="trust_2">MBA in BI & Analytics</span>
+            <span>•</span>
+            <span data-i18n="trust_3">Tableau Certified Data Analyst</span>
+            <span>•</span>
+            <span data-i18n="trust_4">dbt Fundamentals</span>
+          </div>
+        </div>
+
+        <!-- Hero Right Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200/90 dark:border-slate-800 shadow-sm p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-stone-100 dark:border-slate-800 pb-3.5">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-400" data-i18n="card_eyebrow">How We Work Together</p>
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5" data-i18n="card_title">From Raw Clicks to Contribution Profit</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-medium">GA4 • DBT • BI</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-100 dark:border-slate-800">
+                <span class="font-mono text-xs font-bold px-2 py-1 rounded bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 mt-0.5">01</span>
+                <div>
+                  <p class="font-semibold text-slate-900 dark:text-white" data-i18n="hero_card_01_title">Eliminate Attribution & Checkout Blind Spots</p>
+                  <p class="text-slate-600 dark:text-slate-400 text-xs mt-0.5" data-i18n="hero_card_01_desc">Clean GA4, Adobe Analytics & GTM schemas with deduplicated orders, Consent Mode v2 & raw BigQuery exports.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-100 dark:border-slate-800">
+                <span class="font-mono text-xs font-bold px-2 py-1 rounded bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-slate-100 mt-0.5">02</span>
+                <div>
+                  <p class="font-semibold text-slate-900 dark:text-white" data-i18n="hero_card_02_title">Reclaim 10+ Hours/Week of Manual Reporting</p>
+                  <p class="text-slate-600 dark:text-slate-400 text-xs mt-0.5" data-i18n="hero_card_02_desc">Automated BigQuery & dbt pipelines unifying storefront orders, refunds, ad spend & retention with CI/CD checks.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 p-3 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-100 dark:border-slate-800">
+                <span class="font-mono text-xs font-bold px-2 py-1 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 mt-0.5">03</span>
+                <div>
+                  <p class="font-semibold text-slate-900 dark:text-white" data-i18n="hero_card_03_title">Protect Margin as You Scale Ad Spend</p>
+                  <p class="text-slate-600 dark:text-slate-400 text-xs mt-0.5" data-i18n="hero_card_03_desc">Governed LookML, Looker, Tableau & Power BI views tying MER, nCAC, and cohort LTV directly to net contribution profit.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span data-i18n="hero_card_footer_left">Fixed-Scope Sprints & Ongoing Retainers</span>
+              <span class="font-semibold text-teal-700 dark:text-teal-400" data-i18n="hero_card_footer_right">100% Client IP Ownership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services Section -->
+  <section id="services" class="py-16 sm:py-20 bg-white dark:bg-slate-900/60 border-b border-stone-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2" data-i18n="services_eyebrow">eCommerce Analytics & Automated Reporting Services</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="services_title">
+          Precision digital measurement paired with automated data engineering
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-300 text-base" data-i18n="services_subtitle">
+          Most agencies track clicks; most finance teams live in spreadsheets. I bridge both—building governed tracking and automated BI pipelines so marketing, merchandising, and leadership share one source of truth.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Service 1 -->
+        <article class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/50 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-900/90 hover:border-teal-400 dark:hover:border-teal-600 hover:shadow-md transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="px-3 py-2 rounded-xl bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 font-mono font-bold text-xs">
+                GA4 / GTM
+              </div>
+              <span class="text-xs font-mono font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/70 px-2.5 py-1 rounded-md" data-i18n="svc1_badge">Measurement & Tagging</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="svc1_title">GA4 & Google Tag Manager (GTM) Architecture</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="svc1_desc">
+              Design, audit, and remediate event schemas and tag containers so conversion telemetry, consent signals, and checkout journeys remain accurate across storefront releases.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc1_b1">Full funnel <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">dataLayer</code> (<code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">view_item</code> → <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">purchase</code>) with strict transaction deduplication & currency accuracy</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc1_b2">Consent Mode v2 compliance & cross-domain checkout tracking across storefronts and third-party payment gateways</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc1_b3">Raw GA4-to-BigQuery streaming/daily export setup for unsampled event querying and order reconciliation</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-200/80 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400">
+            GA4 • GTM • dataLayer • Consent Mode v2 • BigQuery Export
+          </div>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/50 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-900/90 hover:border-teal-400 dark:hover:border-teal-600 hover:shadow-md transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="px-3 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 text-white font-mono font-bold text-xs">
+                ADOBE ANALYTICS
+              </div>
+              <span class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 bg-stone-200/70 dark:bg-slate-800 px-2.5 py-1 rounded-md" data-i18n="svc2_badge">Enterprise Digital & Attribution</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="svc2_title">Adobe Analytics & Funnel Attribution</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="svc2_desc">
+              Configure Adobe Analytics variables and rule logic while diagnosing cart/checkout friction and reconciling web telemetry against backend order records.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc2_b1">Clean <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">eVars</code>, <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">props</code>, custom <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">events</code> & processing rules for reliable channel and campaign attribution</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc2_b2">Checkout & cart drop-off diagnostics plus merchandising and conversion funnel analysis</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc2_b3">Automated reconciliation of Adobe Analytics and GA4 telemetry against verified commerce transactions</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-200/80 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400" data-i18n="svc2_footer">
+            Adobe Analytics • eVars / props / events • Processing Rules • Order Recon
+          </div>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/50 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-900/90 hover:border-teal-400 dark:hover:border-teal-600 hover:shadow-md transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="px-3 py-2 rounded-xl bg-teal-700 text-white font-mono font-bold text-xs">
+                BIGQUERY / DBT
+              </div>
+              <span class="text-xs font-mono font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/70 px-2.5 py-1 rounded-md" data-i18n="svc3_badge">Pipeline Automation</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="svc3_title">Automated eCommerce Reporting Engineering</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="svc3_desc">
+              Replace fragile Monday-morning CSV downloads with governed BigQuery and dbt pipelines that automatically unify commerce orders, ad spend, retention, and site telemetry.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc3_b1">Modular BigQuery & dbt models joining storefront orders, refunds, discounts, paid media, Klaviyo/SMS & web events</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc3_b2">Automated dbt schema/freshness tests & Git CI/CD checks so broken upstream feeds are caught before meetings</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc3_b3">Scheduled trading, merchandising & executive scorecards delivered automatically every morning</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-200/80 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400" data-i18n="svc3_footer">
+            BigQuery • dbt • Automated Reporting • Data Tests • Git CI/CD
+          </div>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/50 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-900/90 hover:border-teal-400 dark:hover:border-teal-600 hover:shadow-md transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="px-3 py-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-mono font-bold text-xs">
+                LOOKER / BI
+              </div>
+              <span class="text-xs font-mono font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-2.5 py-1 rounded-md" data-i18n="svc4_badge">Semantic & Commercial BI</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="svc4_title">Semantic Layer & Commercial Margin BI</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="svc4_desc">
+              Encode consistent revenue, acquisition, retention, and margin definitions into semantic layers and executive dashboards so every stakeholder reads the exact same KPIs.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc4_b1">Governed LookML semantic models, Looker Core, Tableau, Power BI & Looker Studio dashboards</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc4_b2">Standardized Gross vs. Net Revenue, blended MER, nCAC, and payback period tracking</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                <span data-i18n="svc4_b3">Cohort LTV & contribution margin bridges connecting marketing growth directly to P&L profit</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-200/80 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400">
+            LookML • Looker Core • Tableau • Power BI • Looker Studio
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Project Showcase & Business Outcomes -->
+  <section id="work" class="py-16 sm:py-20 bg-[#faf9f6] dark:bg-slate-950 border-b border-stone-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2" data-i18n="work_eyebrow">Project Showcase & Business Outcomes</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="work_title">
+            Measurable commercial impact across the eCommerce stack
+          </h2>
+          <p class="mt-2.5 text-slate-600 dark:text-slate-300 text-sm sm:text-base" data-i18n="work_subtitle">
+            Explore four core engagement blueprints—seeing the commercial problem solved, the quantified business impact achieved, and the underlying SQL/dbt, GA4/GTM, Adobe, or LookML architecture on demand.
+          </p>
+        </div>
+
+        <!-- Illustrative Sample Data Disclaimer -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-300 text-xs font-medium self-start lg:self-auto">
+          <svg class="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span data-i18n="work_disclaimer">Representative benchmark figures & production-grade code specs.</span>
+        </div>
+      </div>
+
+      <!-- Case Study Explorer Container -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-stone-200/90 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="border-b border-stone-200 dark:border-slate-800 bg-stone-50/80 dark:bg-slate-900/90 p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <!-- Four Interactive Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Interactive Project Showcase Tabs">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-case="revenue_mer"
+              data-i18n="tab_1"
+              class="case-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-teal-600 text-white shadow-sm transition-all cursor-pointer"
+            >
+              1. Automated MER & Revenue Ops
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-case="funnel_ga4"
+              data-i18n="tab_2"
+              class="case-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-stone-200 dark:border-slate-700 hover:border-teal-500 transition-all cursor-pointer"
+            >
+              2. GA4 & Adobe Telemetry Recovery
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-case="ltv_cohort"
+              data-i18n="tab_3"
+              class="case-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-stone-200 dark:border-slate-700 hover:border-teal-500 transition-all cursor-pointer"
+            >
+              3. Repeat Cohort LTV & Payback
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-case="margin_waterfall"
+              data-i18n="tab_4"
+              class="case-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-stone-200 dark:border-slate-700 hover:border-teal-500 transition-all cursor-pointer"
+            >
+              4. Contribution Margin Protection
+            </button>
+          </div>
+
+          <!-- Interactive Filters + Code Spec Toggle -->
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <div class="flex items-center gap-1.5">
+              <label for="timeframeSelect" class="font-semibold text-slate-600 dark:text-slate-300" data-i18n="lbl_window">Window:</label>
+              <select id="timeframeSelect" class="rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 font-medium text-slate-800 dark:text-slate-100 focus:border-teal-600 focus:outline-none">
+                <option value="90d" selected data-i18n="opt_90d">90-Day Window</option>
+                <option value="30d" data-i18n="opt_30d">30-Day Window</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="channelSelect" class="font-semibold text-slate-600 dark:text-slate-300" data-i18n="lbl_slice">Slice:</label>
+              <select id="channelSelect" class="rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 font-medium text-slate-800 dark:text-slate-100 focus:border-teal-600 focus:outline-none">
+                <option value="all" selected data-i18n="opt_all">All Commerce Traffic</option>
+                <option value="paid" data-i18n="opt_paid">Paid Social & Search</option>
+                <option value="retention" data-i18n="opt_retention">Retention (Email/SMS) & Direct</option>
+              </select>
+            </div>
+            <button
+              id="toggleCodeBtn"
+              type="button"
+              aria-expanded="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-800 hover:bg-teal-700 dark:hover:bg-teal-600 text-white border border-transparent dark:border-slate-700 font-semibold transition-colors cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              <span id="toggleCodeLabel">Inspect Code / Spec</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Case Study Content -->
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Business Outcomes, KPIs & Architecture -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <span id="caseBadge" class="inline-block px-2.5 py-1 rounded-md bg-teal-50 dark:bg-teal-950/80 text-teal-800 dark:text-teal-300 font-mono text-xs font-semibold mb-2"></span>
+              <h3 id="caseTitle" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"></h3>
+              <p id="caseSummary" class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+
+            <!-- Business Outcome Highlight Callout -->
+            <div class="rounded-xl bg-teal-50/80 dark:bg-teal-950/50 border border-teal-200/90 dark:border-teal-800/70 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-300 mb-1" data-i18n="outcome_callout_title">Business Outcome Achieved</p>
+              <p id="caseOutcome" class="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug"></p>
+            </div>
+
+            <!-- 3 Outcome KPI Cards -->
+            <div id="caseKpis" class="grid grid-cols-3 gap-3"></div>
+
+            <!-- Pipeline & Telemetry Notes -->
+            <div class="rounded-xl bg-stone-50 dark:bg-slate-800/60 border border-stone-200/80 dark:border-slate-800 p-4 space-y-2.5">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300" data-i18n="built_delivered_title">How It Was Built & Delivered</h4>
+              <ul id="caseBullets" class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300"></ul>
+            </div>
+          </div>
+
+          <!-- Right Chart & Outcome Comparison Table -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-950/60 p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h4 id="chartHeading" class="text-sm font-bold text-slate-800 dark:text-slate-200"></h4>
+                <span class="text-[11px] font-mono text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950 px-2 py-0.5 rounded" data-i18n="interactive_model_badge">INTERACTIVE MODEL</span>
+              </div>
+              <div class="relative h-64 sm:h-72 w-full">
+                <canvas id="caseChart"></canvas>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-slate-800">
+              <table class="min-w-full divide-y divide-stone-200 dark:divide-slate-800 text-left text-xs sm:text-sm">
+                <thead id="caseTableHead" class="bg-stone-50 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 font-semibold"></thead>
+                <tbody id="caseTableBody" class="divide-y divide-stone-100 dark:divide-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- On-Demand Technical Code / Spec Drawer -->
+        <div id="codeDrawer" class="hidden border-t border-slate-800 bg-slate-950 text-slate-100 p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5">
+            <div>
+              <span id="codeFileLabel" class="font-mono text-xs font-semibold text-teal-400"></span>
+              <p id="codeDescLabel" class="text-xs text-slate-400 mt-0.5"></p>
+            </div>
+            <button
+              id="copyCodeBtn"
+              type="button"
+              class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs font-medium border border-slate-700 transition-colors cursor-pointer"
+            >
+              Copy Snippet
+            </button>
+          </div>
+          <pre class="overflow-x-auto rounded-xl bg-slate-900/90 border border-slate-800 p-4 text-xs font-mono leading-relaxed text-emerald-200"><code id="codeBlockContent"></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Experience Section -->
+  <section id="experience" class="py-16 sm:py-20 bg-white dark:bg-slate-900/60 border-b border-stone-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Header + Personal Bio, Education & Certifications -->
+        <div class="lg:col-span-4 space-y-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2" data-i18n="exp_eyebrow">Principal Background & Track Record</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="exp_title">
+              Matias Zafatle, MBA
+            </h2>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="exp_intro">
+              I founded MZConsulting92 in Miami to help eCommerce brands and growth agencies replace fragmented digital tracking and manual spreadsheet reporting with automated, production-grade analytics engineering.
+            </p>
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="exp_intro_2">
+              Across 8+ years leading digital telemetry (GA4, Adobe Analytics, GTM), cloud data modeling (BigQuery, dbt, LookML), and automated BI reporting, I focus on one standard: turning raw behavioral and order data into reliable, revenue-driving decisions.
+            </p>
+          </div>
+
+          <!-- MBA & Certifications -->
+          <div class="rounded-2xl bg-stone-50 dark:bg-slate-900 border border-stone-200 dark:border-slate-800 p-5 space-y-4">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1" data-i18n="edu_heading">Education</h3>
+              <p class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="edu_degree">MBA in Business Intelligence & Analytics</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Nova Southeastern University</p>
+            </div>
+
+            <div class="pt-3 border-t border-stone-200/80 dark:border-slate-800">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5" data-i18n="certs_heading">Verified Credentials</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-teal-700 dark:bg-teal-400 shrink-0"></span>
+                  <span>Tableau Certified Data Analyst</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-teal-700 dark:bg-teal-400 shrink-0"></span>
+                  <span>Tableau Desktop Specialist</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-teal-700 dark:bg-teal-400 shrink-0"></span>
+                  <span>dbt Fundamentals</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-teal-700 dark:bg-teal-400 shrink-0"></span>
+                  <span data-i18n="cert_google">Google Analytics & Google AI Certified</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-teal-700 dark:bg-teal-400 shrink-0"></span>
+                  <span>Oracle EPM Planning Explorer</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-3 border-t border-stone-200/80 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400" data-i18n="lang_summary">
+              <span class="font-semibold text-slate-800 dark:text-slate-200">Languages:</span> Native Spanish & Fluent English
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Track Record -->
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Pillar 1: MZConsulting92 -->
+          <article class="rounded-2xl border-2 border-teal-700/80 dark:border-teal-600/80 bg-stone-50/70 dark:bg-slate-900 p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="role1_title">Principal, eCommerce Analytics & BI Engineering — MZConsulting92</h3>
+              <span class="text-xs font-mono font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950 px-2.5 py-1 rounded-md self-start sm:self-auto" data-i18n="role1_badge">Miami, FL • Consulting Practice</span>
+            </div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3" data-i18n="role1_sub">GA4, Adobe Analytics & GTM Telemetry • BigQuery & dbt Pipelines • LookML, Tableau & Power BI</p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">•</span>
+                <span data-i18n="role1_b1"><strong>Digital Telemetry & Funnel Conversion:</strong> Audit and repair GA4, GTM, and Adobe Analytics event schemas, Consent Mode v2, and cross-domain checkout tracking—eliminating duplicate purchase inflation and lifting conversion visibility.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">•</span>
+                <span data-i18n="role1_b2"><strong>Automated Warehouse & Margin BI:</strong> Build tested BigQuery + dbt pipelines and LookML semantic layers unifying orders, refunds, ad spend, and cohort retention—saving 10+ hours/week of manual spreadsheet reporting while protecting contribution margin.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Pillar 2: Verizon Wireless -->
+          <article class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/50 dark:bg-slate-900 p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="role2_title">Lead BI Analyst & Analytics Engineer — Verizon Wireless</h3>
+              <span class="text-xs font-mono font-semibold text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950 px-2.5 py-1 rounded-md self-start sm:self-auto" data-i18n="role2_badge">Enterprise Digital & BI</span>
+            </div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3" data-i18n="role2_sub">Digital Checkout Telemetry • BigQuery, dbt & Looker Core Migration • Git CI/CD Governance</p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">•</span>
+                <span data-i18n="role2_b1"><strong>Digital Funnel & Order Attribution:</strong> Analyzed high-volume acquisition, cart/checkout progression, and conversion telemetry across <strong>GA4</strong>, <strong>Adobe Analytics</strong>, and <strong>GTM</strong> to pinpoint drop-off friction and reconcile web events against backend orders.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">•</span>
+                <span data-i18n="role2_b2"><strong>Data Engineering & Semantic Layer Migration:</strong> Spearheaded end-to-end BI modernization onto <strong>Google BigQuery</strong>, <strong>dbt</strong>, and <strong>Looker Core (LookML)</strong> with Git-based CI/CD workflows—automating recurring commercial reporting and establishing a single governed KPI layer.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Pillar 3: Prior Foundation -->
+          <article class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-stone-50/50 dark:bg-slate-900 p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="role3_title">Prior Enterprise Reporting Automation & Margin Analytics Foundation</h3>
+              <span class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 bg-stone-200/70 dark:bg-slate-800 px-2.5 py-1 rounded-md self-start sm:self-auto">Santander • Regions • Fifth Third</span>
+            </div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-3" data-i18n="role3_sub">SQL Pipeline Automation • Tableau & Power BI Dashboards • Unit Economics & Variance Governance</p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">•</span>
+                <span data-i18n="role3_b1"><strong>Automated Executive Reporting:</strong> Replaced manual spreadsheet compilation across large multi-product operations with automated SQL, Tableau, Power BI, and enterprise planning workflows—cutting reporting turnaround times and eliminating reconciliation errors.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">•</span>
+                <span data-i18n="role3_b2"><strong>Commercial Margin & Variance Discipline:</strong> Developed revenue, cost-driver, and unit-economics models that translate directly to eCommerce contribution margin, promo discount governance, and CAC payback analysis.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagements & Direct Project Scope Builder Section -->
+  <section id="engagements" class="py-16 sm:py-20 bg-[#faf9f6] dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2" data-i18n="eng_eyebrow">Engagements & Project Intake</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight" data-i18n="eng_title">
+          Fixed-scope sprints & deliverable-based retainers
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-300 text-base" data-i18n="eng_subtitle">
+          Clear deliverables, transparent milestones, and full code/IP ownership—scoped after a brief 20-minute discovery call.
+        </p>
+      </div>
+
+      <!-- Fixed-Scope Sprints -->
+      <div class="mb-10">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="sprints_heading">Fixed-Scope Sprints</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-xs font-semibold" data-i18n="sprint_badge">Fixed-Scope Sprint</span>
+                <span class="text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 bg-stone-100 dark:bg-slate-800 px-2.5 py-1 rounded-md" data-i18n="sprint1_time">2–3 Weeks</span>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="sprint1_title">GA4 & GTM Audit + Remediation</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5" data-i18n="sprint1_desc">
+                Eliminate duplicate revenue, broken checkout funnels, and consent gaps. Includes full <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1 py-0.5 rounded">dataLayer</code> remediation, cross-domain checkout fixes, Consent Mode v2, order-to-GA4 reconciliation, and BigQuery export activation.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+              <span data-i18n="sprint1_foot">Scoped deliverable • Full IP transfer</span>
+              <a href="#contact" data-select-tier="GA4 & GTM Audit + Fix Sprint" class="font-semibold text-teal-700 dark:text-teal-400 hover:text-teal-800" data-i18n="request_scope_link">Request Scope →</a>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-slate-200 text-xs font-semibold" data-i18n="sprint_badge_2">Fixed-Scope Sprint</span>
+                <span class="text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 bg-stone-100 dark:bg-slate-800 px-2.5 py-1 rounded-md" data-i18n="sprint2_time">30 Days</span>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="sprint2_title">30-Day Automated Reporting Foundation</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5" data-i18n="sprint2_desc">
+                Automate your weekly trading and P&L reporting in 30 days—unifying orders, refunds, discounts, ad spend, and telemetry in BigQuery with tested dbt models and an executive Looker, Tableau, or Power BI dashboard.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+              <span data-i18n="sprint2_foot">30-day sprint • Automated daily refresh</span>
+              <a href="#contact" data-select-tier="30-Day Reporting Foundation Sprint" class="font-semibold text-teal-700 dark:text-teal-400 hover:text-teal-800" data-i18n="request_scope_link_2">Request Scope →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deliverable-Based Retainers -->
+      <div class="mb-12">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4" data-i18n="retainers_heading">Deliverable-Based Retainers</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Retainer 1 -->
+          <div class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="t1_eyebrow">Retainer • Tier 1</p>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-1" data-i18n="t1_title">Reporting & BI Maintainer</h4>
+              <p class="text-xs font-mono font-medium text-teal-700 dark:text-teal-400 mt-2" data-i18n="t1_sub">Ongoing Maintenance & Telemetry Hygiene</p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t1_b1">Proactive dashboard & KPI maintenance across active views</span></li>
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t1_b2">GA4/GTM tag & Adobe Analytics event health monitoring</span></li>
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t1_b3">Recurring order reconciliation & scheduled SQL reporting</span></li>
+              </ul>
+            </div>
+            <a href="#contact" data-select-tier="Tier 1: Reporting & BI Maintainer" data-i18n="t1_cta" class="mt-6 w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-stone-300 dark:border-slate-700 hover:border-teal-700 dark:hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-300 font-semibold text-sm text-slate-800 dark:text-slate-200 transition-colors">
+              Inquire About Tier 1
+            </a>
+          </div>
+
+          <!-- Retainer 2 -->
+          <div class="rounded-2xl border-2 border-teal-700 dark:border-teal-500 bg-white dark:bg-slate-900 p-6 shadow-md flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400" data-i18n="t2_eyebrow">Retainer • Tier 2</p>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-700 dark:bg-teal-600 text-white text-[11px] font-semibold" data-i18n="t2_popular">Most Popular</span>
+              </div>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-1" data-i18n="t2_title">Growth Agency Partner</h4>
+              <p class="text-xs font-mono font-medium text-teal-700 dark:text-teal-400 mt-2" data-i18n="t2_sub">Multi-Account White-Label BI & Modeling</p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t2_b1">White-label automated reporting pipelines across client brands</span></li>
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t2_b2">dbt & LookML models for MER, nCAC, cohort LTV & margin</span></li>
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t2_b3">Automated weekly trading, merchandising & QBR decks</span></li>
+              </ul>
+            </div>
+            <a href="#contact" data-select-tier="Tier 2: Growth Agency Partner" data-i18n="t2_cta" class="mt-6 w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-teal-600 hover:bg-teal-700 dark:hover:bg-teal-500 font-semibold text-sm text-white transition-colors">
+              Inquire About Tier 2
+            </a>
+          </div>
+
+          <!-- Retainer 3 -->
+          <div class="rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="t3_eyebrow">Retainer • Tier 3</p>
+              <h4 class="text-xl font-bold text-slate-900 dark:text-white mt-1" data-i18n="t3_title">Embedded Analytics Lead</h4>
+              <p class="text-xs font-mono font-medium text-teal-700 dark:text-teal-400 mt-2" data-i18n="t3_sub">End-to-End Architecture & Margin Governance</p>
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t3_b1">Full-stack analytics engineering, dbt CI/CD & LookML ownership</span></li>
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t3_b2">Multi-storefront attribution, funnel diagnostics & KPI governance</span></li>
+                <li class="flex items-start gap-2"><span class="text-teal-700 dark:text-teal-400 font-bold">✓</span><span data-i18n="t3_b3">Contribution margin, COGS & unit-economics reporting</span></li>
+              </ul>
+            </div>
+            <a href="#contact" data-select-tier="Tier 3: Embedded Analytics Lead" data-i18n="t3_cta" class="mt-6 w-full inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-stone-300 dark:border-slate-700 hover:border-teal-700 dark:hover:border-teal-400 hover:text-teal-700 dark:hover:text-teal-300 font-semibold text-sm text-slate-800 dark:text-slate-200 transition-colors">
+              Inquire About Tier 3
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streamlined Direct Contact & Live Scope Builder (No Dead Forms or Extra Fallback Steps) -->
+      <div id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-24">
+        <!-- Left Column: Direct Contact Hub -->
+        <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-sm p-6 sm:p-7 space-y-5 text-sm">
+          <div class="flex items-center justify-between border-b border-stone-100 dark:border-slate-800 pb-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400" data-i18n="contact_eyebrow">Direct Principal Access</p>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5" data-i18n="contact_heading">Connect with Matias</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/70 px-2.5 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse"></span>
+              <span data-i18n="reply_badge">1-Day Reply</span>
+            </span>
+          </div>
+
+          <div>
+            <p class="font-bold text-slate-900 dark:text-white text-base">Matias Zafatle, MBA</p>
+            <p class="text-slate-600 dark:text-slate-400 text-xs mt-0.5" data-i18n="contact_role_line">Principal • MZConsulting92 • Miami, FL • Bilingual EN / ES</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200/70 dark:border-slate-800">
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="lbl_direct_email">Direct Email</span>
+                <a href="mailto:mzafatle@mzconsulting92.com" class="block truncate text-teal-700 dark:text-teal-400 hover:underline font-semibold text-xs sm:text-sm">
+                  mzafatle@mzconsulting92.com
+                </a>
+              </div>
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-stone-300 dark:border-slate-700 hover:border-teal-600 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                data-i18n="btn_copy_email"
+              >
+                Copy
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200/70 dark:border-slate-800">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="lbl_website">Website</span>
+              <a href="https://mzconsulting92.com/" class="text-teal-700 dark:text-teal-400 hover:underline font-medium text-xs sm:text-sm">
+                https://mzconsulting92.com/
+              </a>
+            </div>
+
+            <div class="p-3 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="lbl_phone">Phone</span>
+                <span id="phoneSlot" class="inline-flex items-center gap-2 mt-0.5">
+                  <span class="font-mono text-xs text-slate-600 dark:text-slate-300">(239) •••-••••</span>
+                  <button
+                    id="revealPhoneBtn"
+                    type="button"
+                    class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:text-teal-800 underline underline-offset-2 cursor-pointer"
+                    data-i18n="btn_reveal_phone"
+                  >
+                    Click to view
+                  </button>
+                </span>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-stone-50 dark:bg-slate-800/70 border border-stone-200/70 dark:border-slate-800">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">LinkedIn</span>
+              <a href="https://linkedin.com/in/matias-zafatle-mba-819390128" target="_blank" rel="noopener noreferrer" class="block truncate text-teal-700 dark:text-teal-400 hover:underline font-medium text-xs sm:text-sm">
+                linkedin.com/in/matias-zafatle-mba-819390128
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-stone-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-i18n="contact_note">
+            Prefer a quick async review first? Share your storefront URL or current BI stack and I’ll reply with specific observations within 1 business day.
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Scope Builder & Direct Email Launcher -->
+        <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 shadow-sm p-6 sm:p-8 space-y-5">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 font-mono text-[11px] font-semibold mb-2" data-i18n="builder_badge">
+              INSTANT SCOPE COMPOSER • DIRECT TO INBOX
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="form_title">Project Brief & Retainer Inquiry</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1" data-i18n="form_subtitle">
+              Select your engagement track and scope notes below—your pre-addressed inquiry opens directly in Gmail or your default mail client with zero extra steps.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="senderName" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="lbl_name">Your Name</label>
+                <input
+                  id="senderName"
+                  name="name"
+                  type="text"
+                  data-i18n-placeholder="ph_name"
+                  placeholder="Alex Rivera"
+                  class="w-full rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-teal-700 dark:focus:border-teal-400 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="companyOrg" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="lbl_org">Company / Agency / Firm</label>
+                <input
+                  id="companyOrg"
+                  name="organization"
+                  type="text"
+                  data-i18n-placeholder="ph_org"
+                  placeholder="eCommerce Brand / Agency / Firm"
+                  class="w-full rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-teal-700 dark:focus:border-teal-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="engagementType" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="lbl_option">Engagement Option</label>
+              <select
+                id="engagementType"
+                name="engagement_option"
+                class="w-full rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-teal-700 dark:focus:border-teal-400 focus:outline-none"
+              >
+                <option value="Tier 2: Growth Agency Partner" selected data-i18n="opt_tier2">Tier 2: Growth Agency Partner</option>
+                <option value="Tier 1: Reporting & BI Maintainer" data-i18n="opt_tier1">Tier 1: Reporting & BI Maintainer</option>
+                <option value="Tier 3: Embedded Analytics Lead" data-i18n="opt_tier3">Tier 3: Embedded Analytics Lead</option>
+                <option value="GA4 & GTM Audit + Fix Sprint" data-i18n="opt_sprint1">GA4 & GTM Audit + Fix Sprint</option>
+                <option value="30-Day Reporting Foundation Sprint" data-i18n="opt_sprint2">30-Day Reporting Foundation Sprint</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label for="projectNotes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300" data-i18n="lbl_notes">Analytics Stack, Reporting Goals & Scope</label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-preset="tracking" data-i18n="preset_tracking_btn" class="preset-btn px-2.5 py-1 rounded-md bg-stone-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950 hover:text-teal-800 dark:hover:text-teal-300 border border-stone-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
+                    + GA4 / GTM / Adobe Scope
+                  </button>
+                  <button type="button" data-preset="automation" data-i18n="preset_automation_btn" class="preset-btn px-2.5 py-1 rounded-md bg-stone-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950 hover:text-teal-800 dark:hover:text-teal-300 border border-stone-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
+                    + dbt / BigQuery / BI Scope
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="projectNotes"
+                name="message"
+                rows="4"
+                data-i18n-placeholder="ph_notes"
+                placeholder="Share your GA4 / Adobe Analytics / GTM tracking priorities, BigQuery/dbt/LookML/Tableau stack, or reporting automation goals..."
+                class="w-full rounded-xl border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-teal-700 dark:focus:border-teal-400 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <!-- Live Pre-Populated Action Bar: Single-Click Launch -->
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a
+                id="gmailDirectBtn"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=mzafatle@mzconsulting92.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-teal-600 hover:bg-teal-700 dark:hover:bg-teal-500 text-white font-semibold text-sm shadow-sm transition-colors"
+              >
+                <span data-i18n="btn_send_gmail">Send via Gmail Web</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+
+              <a
+                id="mailAppDirectBtn"
+                href="mailto:mzafatle@mzconsulting92.com"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-stone-100 dark:bg-slate-800 hover:bg-stone-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-stone-300 dark:border-slate-700 font-semibold text-sm transition-colors"
+              >
+                <span data-i18n="btn_send_mailapp">Default Mail App</span>
+              </a>
+
+              <button
+                id="copyBriefDirectBtn"
+                type="button"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 rounded-xl bg-white dark:bg-slate-950 hover:bg-stone-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-stone-300 dark:border-slate-700 font-semibold text-sm transition-colors cursor-pointer"
+                data-i18n="btn_copy_brief"
+              >
+                Copy Brief
+              </button>
+            </div>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="builder_footer_note">
+              Pre-addresses directly to <strong class="text-slate-700 dark:text-slate-300">mzafatle@mzconsulting92.com</strong> with your selected tier and scope notes populated.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-slate-900 py-8 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <a href="https://mzconsulting92.com/" class="font-semibold text-white hover:text-teal-400 transition-colors">MZConsulting92</a> — <span data-i18n="footer_tagline">eCommerce Analytics (GA4, Adobe Analytics, GTM) & Automated Reporting Engineering • Miami, FL</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <span>Matias Zafatle, MBA</span>
+        <span>•</span>
+        <a href="mailto:mzafatle@mzconsulting92.com" class="hover:text-white transition-colors">mzafatle@mzconsulting92.com</a>
+        <span>•</span>
+        <a href="https://mzconsulting92.com/" class="hover:text-white transition-colors">mzconsulting92.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function initSite() {
+        const translations = {
+          en: {
+            brand_sub: 'Matias Zafatle, MBA • eCommerce Analytics & BI',
+            nav_services: 'Services',
+            nav_work: 'Outcomes & Models',
+            nav_experience: 'About & Track Record',
+            nav_engagements: 'Engagements',
+            nav_contact: 'Contact',
+            nav_cta: 'Start a Scope',
+            theme_btn_title_light: 'Switch to Dark Mode',
+            theme_btn_title_dark: 'Switch to Light Mode',
+            hero_badge: 'Principal-Led Practice • Miami, FL • Bilingual EN / ES',
+            hero_title: 'Stop stitching spreadsheets. Start scaling with <span class="text-teal-700 dark:text-teal-400">trusted eCommerce telemetry</span>.',
+            hero_subtitle: 'I’m <strong>Matias Zafatle, MBA</strong>. Through MZConsulting92, I help DTC brands and growth agencies fix broken GA4, Adobe Analytics, and GTM tracking and automate BigQuery, dbt, Looker, and Tableau pipelines—so you make margin and ad-spend decisions on numbers finance actually trusts.',
+            cta_primary: 'Request a Project Scope',
+            cta_secondary_text: 'Explore Business Outcomes',
+            trust_1: 'Direct Senior Execution (No Junior Handoffs)',
+            trust_2: 'MBA in BI & Analytics',
+            trust_3: 'Tableau Certified Data Analyst',
+            trust_4: 'dbt Fundamentals',
+            card_eyebrow: 'How We Work Together',
+            card_title: 'From Raw Clicks to Contribution Profit',
+            hero_card_01_title: 'Eliminate Attribution & Checkout Blind Spots',
+            hero_card_01_desc: 'Clean GA4, Adobe Analytics & GTM schemas with deduplicated orders, Consent Mode v2 & raw BigQuery exports.',
+            hero_card_02_title: 'Reclaim 10+ Hours/Week of Manual Reporting',
+            hero_card_02_desc: 'Automated BigQuery & dbt pipelines unifying storefront orders, refunds, ad spend & retention with CI/CD checks.',
+            hero_card_03_title: 'Protect Margin as You Scale Ad Spend',
+            hero_card_03_desc: 'Governed LookML, Looker, Tableau & Power BI views tying MER, nCAC, and cohort LTV directly to net contribution profit.',
+            hero_card_footer_left: 'Fixed-Scope Sprints & Ongoing Retainers',
+            hero_card_footer_right: '100% Client IP Ownership',
+            services_eyebrow: 'eCommerce Analytics & Automated Reporting Services',
+            services_title: 'Precision digital measurement paired with automated data engineering',
+            services_subtitle: 'Most agencies track clicks; most finance teams live in spreadsheets. I bridge both—building governed tracking and automated BI pipelines so marketing, merchandising, and leadership share one source of truth.',
+            svc1_badge: 'Measurement & Tagging',
+            svc1_title: 'GA4 & Google Tag Manager (GTM) Architecture',
+            svc1_desc: 'Design, audit, and remediate event schemas and tag containers so conversion telemetry, consent signals, and checkout journeys remain accurate across storefront releases.',
+            svc1_b1: 'Full funnel <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">dataLayer</code> (<code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">view_item</code> → <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">purchase</code>) with strict transaction deduplication & currency accuracy',
+            svc1_b2: 'Consent Mode v2 compliance & cross-domain checkout tracking across storefronts and third-party payment gateways',
+            svc1_b3: 'Raw GA4-to-BigQuery streaming/daily export setup for unsampled event querying and order reconciliation',
+            svc2_badge: 'Enterprise Digital & Attribution',
+            svc2_title: 'Adobe Analytics & Funnel Attribution',
+            svc2_desc: 'Configure Adobe Analytics variables and rule logic while diagnosing cart/checkout friction and reconciling web telemetry against backend order records.',
+            svc2_b1: 'Clean <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">eVars</code>, <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">props</code>, custom <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">events</code> & processing rules for reliable channel and campaign attribution',
+            svc2_b2: 'Checkout & cart drop-off diagnostics plus merchandising and conversion funnel analysis',
+            svc2_b3: 'Automated reconciliation of Adobe Analytics and GA4 telemetry against verified commerce transactions',
+            svc2_footer: 'Adobe Analytics • eVars / props / events • Processing Rules • Order Recon',
+            svc3_badge: 'Pipeline Automation',
+            svc3_title: 'Automated eCommerce Reporting Engineering',
+            svc3_desc: 'Replace fragile Monday-morning CSV downloads with governed BigQuery and dbt pipelines that automatically unify commerce orders, ad spend, retention, and site telemetry.',
+            svc3_b1: 'Modular BigQuery & dbt models joining storefront orders, refunds, discounts, paid media, Klaviyo/SMS & web events',
+            svc3_b2: 'Automated dbt schema/freshness tests & Git CI/CD checks so broken upstream feeds are caught before meetings',
+            svc3_b3: 'Scheduled trading, merchandising & executive scorecards delivered automatically every morning',
+            svc3_footer: 'BigQuery • dbt • Automated Reporting • Data Tests • Git CI/CD',
+            svc4_badge: 'Semantic & Commercial BI',
+            svc4_title: 'Semantic Layer & Commercial Margin BI',
+            svc4_desc: 'Encode consistent revenue, acquisition, retention, and margin definitions into semantic layers and executive dashboards so every stakeholder reads the exact same KPIs.',
+            svc4_b1: 'Governed LookML semantic models, Looker Core, Tableau, Power BI & Looker Studio dashboards',
+            svc4_b2: 'Standardized Gross vs. Net Revenue, blended MER, nCAC, and payback period tracking',
+            svc4_b3: 'Cohort LTV & contribution margin bridges connecting marketing growth directly to P&L profit',
+            work_eyebrow: 'Project Showcase & Business Outcomes',
+            work_title: 'Measurable commercial impact across the eCommerce stack',
+            work_subtitle: 'Explore four core engagement blueprints—seeing the commercial problem solved, the quantified business impact achieved, and the underlying SQL/dbt, GA4/GTM, Adobe, or LookML architecture on demand.',
+            work_disclaimer: 'Representative benchmark figures & production-grade code specs.',
+            tab_1: '1. Automated MER & Revenue Ops',
+            tab_2: '2. GA4 & Adobe Telemetry Recovery',
+            tab_3: '3. Repeat Cohort LTV & Payback',
+            tab_4: '4. Contribution Margin Protection',
+            lbl_window: 'Window:',
+            opt_90d: '90-Day Window',
+            opt_30d: '30-Day Window',
+            lbl_slice: 'Slice:',
+            opt_all: 'All Commerce Traffic',
+            opt_paid: 'Paid Social & Search',
+            opt_retention: 'Retention (Email/SMS) & Direct',
+            code_show: 'Inspect Code / Spec',
+            code_hide: 'Hide Code / Spec',
+            copy_snippet: 'Copy Snippet',
+            copied_snippet: 'Copied',
+            outcome_callout_title: 'Business Outcome Achieved',
+            built_delivered_title: 'How It Was Built & Delivered',
+            interactive_model_badge: 'INTERACTIVE MODEL',
+            exp_eyebrow: 'Principal Background & Track Record',
+            exp_title: 'Matias Zafatle, MBA',
+            exp_intro: 'I founded MZConsulting92 in Miami to help eCommerce brands and growth agencies replace fragmented digital tracking and manual spreadsheet reporting with automated, production-grade analytics engineering.',
+            exp_intro_2: 'Across 8+ years leading digital telemetry (GA4, Adobe Analytics, GTM), cloud data modeling (BigQuery, dbt, LookML), and automated BI reporting, I focus on one standard: turning raw behavioral and order data into reliable, revenue-driving decisions.',
+            edu_heading: 'Education',
+            edu_degree: 'MBA in Business Intelligence & Analytics',
+            certs_heading: 'Verified Credentials',
+            cert_google: 'Google Analytics & Google AI Certified',
+            lang_summary: '<span class="font-semibold text-slate-800 dark:text-slate-200">Languages:</span> Native Spanish & Fluent English',
+            role1_title: 'Principal, eCommerce Analytics & BI Engineering — MZConsulting92',
+            role1_badge: 'Miami, FL • Consulting Practice',
+            role1_sub: 'GA4, Adobe Analytics & GTM Telemetry • BigQuery & dbt Pipelines • LookML, Tableau & Power BI',
+            role1_b1: '<strong>Digital Telemetry & Funnel Conversion:</strong> Audit and repair GA4, GTM, and Adobe Analytics event schemas, Consent Mode v2, and cross-domain checkout tracking—eliminating duplicate purchase inflation and lifting conversion visibility.',
+            role1_b2: '<strong>Automated Warehouse & Margin BI:</strong> Build tested BigQuery + dbt pipelines and LookML semantic layers unifying orders, refunds, ad spend, and cohort retention—saving 10+ hours/week of manual spreadsheet reporting while protecting contribution margin.',
+            role2_title: 'Lead BI Analyst & Analytics Engineer — Verizon Wireless',
+            role2_badge: 'Enterprise Digital & BI',
+            role2_sub: 'Digital Checkout Telemetry • BigQuery, dbt & Looker Core Migration • Git CI/CD Governance',
+            role2_b1: '<strong>Digital Funnel & Order Attribution:</strong> Analyzed high-volume acquisition, cart/checkout progression, and conversion telemetry across <strong>GA4</strong>, <strong>Adobe Analytics</strong>, and <strong>GTM</strong> to pinpoint drop-off friction and reconcile web events against backend orders.',
+            role2_b2: '<strong>Data Engineering & Semantic Layer Migration:</strong> Spearheaded end-to-end BI modernization onto <strong>Google BigQuery</strong>, <strong>dbt</strong>, and <strong>Looker Core (LookML)</strong> with Git-based CI/CD workflows—automating recurring commercial reporting and establishing a single governed KPI layer.',
+            role3_title: 'Prior Enterprise Reporting Automation & Margin Analytics Foundation',
+            role3_sub: 'SQL Pipeline Automation • Tableau & Power BI Dashboards • Unit Economics & Variance Governance',
+            role3_b1: '<strong>Automated Executive Reporting:</strong> Replaced manual spreadsheet compilation across large multi-product operations with automated SQL, Tableau, Power BI, and enterprise planning workflows—cutting reporting turnaround times and eliminating reconciliation errors.',
+            role3_b2: '<strong>Commercial Margin & Variance Discipline:</strong> Developed revenue, cost-driver, and unit-economics models that translate directly to eCommerce contribution margin, promo discount governance, and CAC payback analysis.',
+            eng_eyebrow: 'Engagements & Project Intake',
+            eng_title: 'Fixed-scope sprints & deliverable-based retainers',
+            eng_subtitle: 'Clear deliverables, transparent milestones, and full code/IP ownership—scoped after a brief 20-minute discovery call.',
+            sprints_heading: 'Fixed-Scope Sprints',
+            sprint_badge: 'Fixed-Scope Sprint',
+            sprint_badge_2: 'Fixed-Scope Sprint',
+            sprint1_time: '2–3 Weeks',
+            sprint1_title: 'GA4 & GTM Audit + Remediation',
+            sprint1_desc: 'Eliminate duplicate revenue, broken checkout funnels, and consent gaps. Includes full <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1 py-0.5 rounded">dataLayer</code> remediation, cross-domain checkout fixes, Consent Mode v2, order-to-GA4 reconciliation, and BigQuery export activation.',
+            sprint1_foot: 'Scoped deliverable • Full IP transfer',
+            sprint2_time: '30 Days',
+            sprint2_title: '30-Day Automated Reporting Foundation',
+            sprint2_desc: 'Automate your weekly trading and P&L reporting in 30 days—unifying orders, refunds, discounts, ad spend, and telemetry in BigQuery with tested dbt models and an executive Looker, Tableau, or Power BI dashboard.',
+            sprint2_foot: '30-day sprint • Automated daily refresh',
+            request_scope_link: 'Request Scope →',
+            request_scope_link_2: 'Request Scope →',
+            retainers_heading: 'Deliverable-Based Retainers',
+            t1_eyebrow: 'Retainer • Tier 1',
+            t1_title: 'Reporting & BI Maintainer',
+            t1_sub: 'Ongoing Maintenance & Telemetry Hygiene',
+            t1_b1: 'Proactive dashboard & KPI maintenance across active views',
+            t1_b2: 'GA4/GTM tag & Adobe Analytics event health monitoring',
+            t1_b3: 'Recurring order reconciliation & scheduled SQL reporting',
+            t1_cta: 'Inquire About Tier 1',
+            t2_eyebrow: 'Retainer • Tier 2',
+            t2_popular: 'Most Popular',
+            t2_title: 'Growth Agency Partner',
+            t2_sub: 'Multi-Account White-Label BI & Modeling',
+            t2_b1: 'White-label automated reporting pipelines across client brands',
+            t2_b2: 'dbt & LookML models for MER, nCAC, cohort LTV & margin',
+            t2_b3: 'Automated weekly trading, merchandising & QBR decks',
+            t2_cta: 'Inquire About Tier 2',
+            t3_eyebrow: 'Retainer • Tier 3',
+            t3_title: 'Embedded Analytics Lead',
+            t3_sub: 'End-to-End Architecture & Margin Governance',
+            t3_b1: 'Full-stack analytics engineering, dbt CI/CD & LookML ownership',
+            t3_b2: 'Multi-storefront attribution, funnel diagnostics & KPI governance',
+            t3_b3: 'Contribution margin, COGS & unit-economics reporting',
+            t3_cta: 'Inquire About Tier 3',
+            contact_eyebrow: 'Direct Principal Access',
+            contact_heading: 'Connect with Matias',
+            reply_badge: '1-Day Reply',
+            contact_role_line: 'Principal • MZConsulting92 • Miami, FL • Bilingual EN / ES',
+            lbl_direct_email: 'Direct Email',
+            btn_copy_email: 'Copy',
+            btn_copied_email: 'Copied!',
+            lbl_website: 'Website',
+            lbl_phone: 'Phone',
+            btn_reveal_phone: 'Click to view',
+            contact_note: 'Prefer a quick async review first? Share your storefront URL or current BI stack and I’ll reply with specific observations within 1 business day.',
+            builder_badge: 'INSTANT SCOPE COMPOSER • DIRECT TO INBOX',
+            form_title: 'Project Brief & Retainer Inquiry',
+            form_subtitle: 'Select your engagement track and scope notes below—your pre-addressed inquiry opens directly in Gmail or your default mail client with zero extra steps.',
+            lbl_name: 'Your Name',
+            ph_name: 'Alex Rivera',
+            lbl_org: 'Company / Agency / Firm',
+            ph_org: 'eCommerce Brand / Agency / Firm',
+            lbl_option: 'Engagement Option',
+            opt_tier2: 'Tier 2: Growth Agency Partner',
+            opt_tier1: 'Tier 1: Reporting & BI Maintainer',
+            opt_tier3: 'Tier 3: Embedded Analytics Lead',
+            opt_sprint1: 'GA4 & GTM Audit + Fix Sprint',
+            opt_sprint2: '30-Day Reporting Foundation Sprint',
+            lbl_notes: 'Analytics Stack, Reporting Goals & Scope',
+            preset_tracking_btn: '+ GA4 / GTM / Adobe Scope',
+            preset_automation_btn: '+ dbt / BigQuery / BI Scope',
+            ph_notes: 'Share your GA4 / Adobe Analytics / GTM tracking priorities, BigQuery/dbt/LookML/Tableau stack, or reporting automation goals...',
+            btn_send_gmail: 'Send via Gmail Web',
+            btn_send_mailapp: 'Default Mail App',
+            btn_copy_brief: 'Copy Brief',
+            btn_copied_brief: 'Copied!',
+            builder_footer_note: 'Pre-addresses directly to <strong class="text-slate-700 dark:text-slate-300">mzafatle@mzconsulting92.com</strong> with your selected tier and scope notes populated.',
+            footer_tagline: 'eCommerce Analytics (GA4, Adobe Analytics, GTM) & Automated Reporting Engineering • Miami, FL',
+            preset_tracking_text: 'Stack: GA4 / GTM / Adobe Analytics\nGoals: Audit checkout funnel & purchase deduplication, verify Consent Mode v2 / attribution rules, and reconcile telemetry with order data.\nTarget timeline: ',
+            preset_automation_text: 'Stack: BigQuery / dbt / Looker or Tableau or Power BI\nGoals: Automate order, refund, ad spend, MER/nCAC, cohort LTV, and margin reporting without manual spreadsheets.\nTarget timeline: ',
+            mail_subject_prefix: 'MZConsulting92 Inquiry',
+            mail_lbl_name: 'Name',
+            mail_lbl_org: 'Company / Agency',
+            mail_lbl_option: 'Engagement Option',
+            mail_lbl_scope: 'Project Brief & Scope'
+          },
+          es: {
+            brand_sub: 'Matias Zafatle, MBA • Analítica eCommerce y BI',
+            nav_services: 'Servicios',
+            nav_work: 'Resultados y Modelos',
+            nav_experience: 'Perfil y Trayectoria',
+            nav_engagements: 'Esquemas',
+            nav_contact: 'Contacto',
+            nav_cta: 'Solicitar Alcance',
+            theme_btn_title_light: 'Cambiar a Modo Oscuro',
+            theme_btn_title_dark: 'Cambiar a Modo Claro',
+            hero_badge: 'Consultoría Directa • Miami, FL • Bilingüe EN / ES',
+            hero_title: 'Deja de armar hojas de cálculo manuales. Escala con <span class="text-teal-700 dark:text-teal-400">telemetría eCommerce confiable</span>.',
+            hero_subtitle: 'Soy <strong>Matias Zafatle, MBA</strong>. A través de MZConsulting92, ayudo a marcas DTC y agencias de crecimiento a corregir mediciones en GA4, Adobe Analytics y GTM y automatizar pipelines en BigQuery, dbt, Looker y Tableau—para decidir pauta y margen con cifras conciliadas con finanzas.',
+            cta_primary: 'Solicitar Alcance',
+            cta_secondary_text: 'Explorar Resultados',
+            trust_1: 'Ejecución Senior Directa (Sin Intermediarios)',
+            trust_2: 'MBA en BI y Analítica',
+            trust_3: 'Analista de Datos Certificado en Tableau',
+            trust_4: 'Fundamentos de dbt',
+            card_eyebrow: 'Cómo Trabajamos Juntos',
+            card_title: 'De Clics Crudos a Margen de Contribución',
+            hero_card_01_title: 'Elimina Puntos Ciegos de Atribución y Checkout',
+            hero_card_01_desc: 'Esquemas limpios en GA4, Adobe Analytics y GTM con órdenes deduplicadas, Consent Mode v2 y exportación cruda a BigQuery.',
+            hero_card_02_title: 'Recupera 10+ Horas/Semana de Reporteo Manual',
+            hero_card_02_desc: 'Pipelines automatizados en BigQuery y dbt que unifican órdenes, devoluciones, pauta y retención con pruebas CI/CD.',
+            hero_card_03_title: 'Protege el Margen al Escalar la Pauta',
+            hero_card_03_desc: 'Vistas gobernadas en LookML, Looker, Tableau y Power BI que conectan MER, nCAC y LTV por cohorte con la utilidad neta.',
+            hero_card_footer_left: 'Sprints de Alcance Fijo y Retainers Continuos',
+            hero_card_footer_right: '100% Propiedad Intelectual del Cliente',
+            services_eyebrow: 'Servicios de Analítica eCommerce y Reporteo Automatizado',
+            services_title: 'Medición digital precisa junto con ingeniería de datos automatizada',
+            services_subtitle: 'Muchas agencias miden clics y finanzas vive en Excel. Yo uno ambos mundos—construyendo telemetría gobernada y pipelines BI automatizados para operar con una sola fuente de verdad.',
+            svc1_badge: 'Medición y Etiquetado',
+            svc1_title: 'Arquitectura de GA4 y Google Tag Manager (GTM)',
+            svc1_desc: 'Diseño, auditoría y reparación de esquemas de eventos y contenedores para mantener la telemetría de conversión, consentimiento y checkout precisa.',
+            svc1_b1: 'Embudo completo en <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">dataLayer</code> (<code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">view_item</code> → <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">purchase</code>) con deduplicación estricta de transacciones y precisión de moneda',
+            svc1_b2: 'Cumplimiento con Consent Mode v2 y seguimiento cross-domain en checkout entre tiendas y pasarelas de pago',
+            svc1_b3: 'Configuración de exportación diaria/streaming de GA4 a BigQuery para consultas sin muestreo y conciliación de órdenes',
+            svc2_badge: 'Analítica Digital Empresarial y Atribución',
+            svc2_title: 'Adobe Analytics y Atribución de Embudo',
+            svc2_desc: 'Configuración de variables y reglas en Adobe Analytics con diagnóstico de fricción en carrito/checkout y reconciliación contra órdenes reales.',
+            svc2_b1: 'Configuración limpia de <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">eVars</code>, <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">props</code>, <code class="font-mono text-xs bg-stone-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">events</code> personalizados y reglas de procesamiento para atribución confiable',
+            svc2_b2: 'Diagnóstico de abandono en carrito y checkout más análisis de conversión y merchandising',
+            svc2_b3: 'Conciliación automatizada de telemetría de Adobe Analytics y GA4 contra transacciones comerciales verificadas',
+            svc2_footer: 'Adobe Analytics • eVars / props / events • Reglas de Procesamiento • Conciliación',
+            svc3_badge: 'Automatización de Pipelines',
+            svc3_title: 'Ingeniería de Reporteo eCommerce Automatizado',
+            svc3_desc: 'Reemplazo de descargas manuales de CSV por pipelines gobernados en BigQuery y dbt que unifican órdenes, pauta, retención y telemetría web.',
+            svc3_b1: 'Modelos modulares en BigQuery y dbt que unen órdenes, devoluciones, descuentos, pauta, Klaviyo/SMS y eventos web',
+            svc3_b2: 'Pruebas automatizadas de esquema/frescura en dbt y flujos Git CI/CD para detectar fallos antes de las reuniones',
+            svc3_b3: 'Scorecards diarios y semanales de trading, merchandising y dirección entregados automáticamente cada mañana',
+            svc3_footer: 'BigQuery • dbt • Reporteo Automatizado • Pruebas de Datos • Git CI/CD',
+            svc4_badge: 'Capa Semántica y BI Comercial',
+            svc4_title: 'Capa Semántica y BI de Margen Comercial',
+            svc4_desc: 'Definiciones consistentes de ingresos, adquisición, retención y margen en capas semánticas y tableros ejecutivos para operación y finanzas.',
+            svc4_b1: 'Modelos semánticos gobernados en LookML y tableros en Looker Core, Tableau, Power BI y Looker Studio',
+            svc4_b2: 'Seguimiento estandarizado de Ingresos Brutos vs. Netos, MER combinado, nCAC y periodo de recuperación (payback)',
+            svc4_b3: 'Puentes de LTV por cohorte y margen de contribución que conectan el crecimiento de pauta con el estado de resultados',
+            work_eyebrow: 'Casos y Resultados de Negocio',
+            work_title: 'Impacto comercial medible en todo el stack eCommerce',
+            work_subtitle: 'Explora cuatro modelos de implementación—revisando el problema resuelto, el impacto comercial logrado y la arquitectura SQL/dbt, GA4/GTM, Adobe o LookML bajo demanda.',
+            work_disclaimer: 'Cifras de referencia representativas y especificaciones técnicas reales.',
+            tab_1: '1. MER Automatizado e Ingresos Netos',
+            tab_2: '2. Recuperación de Telemetría GA4 y Adobe',
+            tab_3: '3. LTV por Cohorte y Payback',
+            tab_4: '4. Protección de Margen de Contribución',
+            lbl_window: 'Ventana:',
+            opt_90d: 'Ventana de 90 Días',
+            opt_30d: 'Ventana de 30 Días',
+            lbl_slice: 'Segmento:',
+            opt_all: 'Todo el Tráfico Comercial',
+            opt_paid: 'Paid Social y Search',
+            opt_retention: 'Retención (Email/SMS) y Directo',
+            code_show: 'Ver Código / Spec',
+            code_hide: 'Ocultar Código / Spec',
+            copy_snippet: 'Copiar Código',
+            copied_snippet: 'Copiado',
+            outcome_callout_title: 'Resultado de Negocio Logrado',
+            built_delivered_title: 'Cómo Se Construyó y Entregó',
+            interactive_model_badge: 'MODELO INTERACTIVO',
+            exp_eyebrow: 'Perfil y Trayectoria',
+            exp_title: 'Matias Zafatle, MBA',
+            exp_intro: 'Fundé MZConsulting92 en Miami para ayudar a marcas eCommerce y agencias de crecimiento a reemplazar mediciones fragmentadas y reportes manuales en Excel con ingeniería analítica automatizada.',
+            exp_intro_2: 'Con más de 8 años liderando telemetría digital (GA4, Adobe Analytics, GTM), modelado cloud (BigQuery, dbt, LookML) y reporteo BI automatizado, transformo datos crudos de comportamiento y órdenes en decisiones de negocio confiables.',
+            edu_heading: 'Educación',
+            edu_degree: 'MBA en Inteligencia de Negocios y Analítica',
+            certs_heading: 'Credenciales Verificadas',
+            cert_google: 'Certificado en Google Analytics y Google AI',
+            lang_summary: '<span class="font-semibold text-slate-800 dark:text-slate-200">Idiomas:</span> Español Nativo e Inglés Fluido',
+            role1_title: 'Principal, Analítica eCommerce e Ingeniería BI — MZConsulting92',
+            role1_badge: 'Miami, FL • Firma Consultora',
+            role1_sub: 'Telemetría GA4, Adobe Analytics y GTM • Pipelines BigQuery y dbt • LookML, Tableau y Power BI',
+            role1_b1: '<strong>Telemetría Digital y Conversión de Embudo:</strong> Auditoría y reparación de esquemas de eventos en GA4, GTM y Adobe Analytics, Consent Mode v2 y checkout cross-domain—eliminando compras duplicadas y mejorando la visibilidad de conversión.',
+            role1_b2: '<strong>Warehouse Automatizado y BI de Margen:</strong> Construcción de pipelines probados en BigQuery + dbt y capas semánticas en LookML que unifican órdenes, devoluciones, pauta y retención—ahorrando más de 10 horas semanales de reporteo manual.',
+            role2_title: 'Analista Líder de BI e Ingeniero Analítico — Verizon Wireless',
+            role2_badge: 'Analítica Digital y BI Empresarial',
+            role2_sub: 'Telemetría de Checkout Digital • Migración a BigQuery, dbt y Looker Core • Gobernanza Git CI/CD',
+            role2_b1: '<strong>Embudo Digital y Atribución de Órdenes:</strong> Análisis de adquisición, progresión en carrito/checkout y conversión en <strong>GA4</strong>, <strong>Adobe Analytics</strong> y <strong>GTM</strong> para detectar fricciones y conciliar eventos web contra órdenes reales.',
+            role2_b2: '<strong>Ingeniería de Datos y Capa Semántica:</strong> Liderazgo en la modernización de BI hacia <strong>Google BigQuery</strong>, <strong>dbt</strong> y <strong>Looker Core (LookML)</strong> con flujos Git CI/CD—automatizando reportes comerciales y estandarizando KPIs.',
+            role3_title: 'Experiencia Previa en Automatización de Reportes y Analítica de Margen',
+            role3_sub: 'Automatización SQL • Tableros Tableau y Power BI • Unit Economics y Gobernanza de Varianza',
+            role3_b1: '<strong>Reporteo Ejecutivo Automatizado:</strong> Reemplazo de compilación manual en hojas de cálculo por flujos automatizados en SQL, Tableau, Power BI y planificación empresarial—reduciendo tiempos de entrega y errores de conciliación.',
+            role3_b2: '<strong>Disciplina de Margen Comercial y Varianza:</strong> Desarrollo de modelos de ingresos, costos y unit economics aplicados directamente a margen de contribución eCommerce, gobernanza de descuentos y recuperación de CAC.',
+            eng_eyebrow: 'Esquemas de Colaboración y Contacto',
+            eng_title: 'Sprints de alcance fijo y retainers por entregables',
+            eng_subtitle: 'Entregables claros, hitos transparentes y propiedad total del código—definidos tras una breve llamada de 20 minutos.',
+            sprints_heading: 'Sprints de Alcance Fijo',
+            sprint_badge: 'Sprint de Alcance Fijo',
+            sprint_badge_2: 'Sprint de Alcance Fijo',
+            sprint1_time: '2–3 Semanas',
+            sprint1_title: 'Auditoría y Reparación de GA4 y GTM',
+            sprint1_desc: 'Elimina ingresos duplicados, embudos rotos en checkout y brechas de consentimiento. Incluye reparación completa de <code class="font-mono text-xs bg-stone-100 dark:bg-slate-800 px-1 py-0.5 rounded">dataLayer</code>, checkout cross-domain, Consent Mode v2, conciliación contra órdenes y exportación a BigQuery.',
+            sprint1_foot: 'Entregable acotado • Transferencia total de IP',
+            sprint2_time: '30 Días',
+            sprint2_title: 'Base de Reporteo Automatizado en 30 Días',
+            sprint2_desc: 'Automatiza tu reporteo semanal comercial y de margen en 30 días—unificando órdenes, devoluciones, descuentos, pauta y telemetría en BigQuery con modelos dbt probados y un tablero ejecutivo en Looker, Tableau o Power BI.',
+            sprint2_foot: 'Sprint de 30 días • Actualización diaria automática',
+            request_scope_link: 'Solicitar Alcance →',
+            request_scope_link_2: 'Solicitar Alcance →',
+            retainers_heading: 'Retainers por Entregables',
+            t1_eyebrow: 'Retainer • Nivel 1',
+            t1_title: 'Mantenimiento de Reporteo y BI',
+            t1_sub: 'Mantenimiento Continuo e Higiene de Telemetría',
+            t1_b1: 'Mantenimiento proactivo de tableros y KPIs en vistas activas',
+            t1_b2: 'Monitoreo de salud de etiquetas GA4/GTM y eventos de Adobe Analytics',
+            t1_b3: 'Conciliación recurrente de órdenes y reporteo SQL programado',
+            t1_cta: 'Consultar Nivel 1',
+            t2_eyebrow: 'Retainer • Nivel 2',
+            t2_popular: 'Más Popular',
+            t2_title: 'Socio Analítico para Agencias',
+            t2_sub: 'BI Marca Blanca y Modelado Multi-Cuenta',
+            t2_b1: 'Pipelines de reporteo automatizado marca blanca para marcas cliente',
+            t2_b2: 'Modelos dbt y LookML para MER, nCAC, LTV por cohorte y margen',
+            t2_b3: 'Reportes semanales automatizados de trading, merchandising y QBR',
+            t2_cta: 'Consultar Nivel 2',
+            t3_eyebrow: 'Retainer • Nivel 3',
+            t3_title: 'Líder de Analítica Integrado',
+            t3_sub: 'Arquitectura Integral y Gobernanza de Margen',
+            t3_b1: 'Propiedad completa de ingeniería analítica, dbt CI/CD y LookML',
+            t3_b2: 'Atribución multi-tienda, diagnóstico de embudo y gobernanza de KPIs',
+            t3_b3: 'Reporteo de margen de contribución, COGS y unit economics',
+            t3_cta: 'Consultar Nivel 3',
+            contact_eyebrow: 'Acceso Directo al Consultor Principal',
+            contact_heading: 'Contacta a Matias',
+            reply_badge: 'Respuesta en 1 Día',
+            contact_role_line: 'Principal • MZConsulting92 • Miami, FL • Bilingüe EN / ES',
+            lbl_direct_email: 'Correo Directo',
+            btn_copy_email: 'Copiar',
+            btn_copied_email: '¡Copiado!',
+            lbl_website: 'Sitio Web',
+            lbl_phone: 'Teléfono',
+            btn_reveal_phone: 'Clic para ver',
+            contact_note: '¿Prefieres una revisión rápida primero? Comparte la URL de tu tienda o tu stack BI actual y te responderé con observaciones concretas en 1 día hábil.',
+            builder_badge: 'COMPOSITOR INSTANTÁNEO DE ALCANCE • DIRECTO A TU CORREO',
+            form_title: 'Brief de Proyecto y Consulta de Retainer',
+            form_subtitle: 'Selecciona tu esquema y notas de alcance—tu consulta se abre pre-completada directamente en Gmail o en tu app de correo sin pasos adicionales.',
+            lbl_name: 'Tu Nombre',
+            ph_name: 'Alex Rivera',
+            lbl_org: 'Empresa / Agencia / Firma',
+            ph_org: 'Marca eCommerce / Agencia / Firma',
+            lbl_option: 'Opción de Colaboración',
+            opt_tier2: 'Nivel 2: Socio Analítico para Agencias',
+            opt_tier1: 'Nivel 1: Mantenimiento de Reporteo y BI',
+            opt_tier3: 'Nivel 3: Líder de Analítica Integrado',
+            opt_sprint1: 'Sprint: Auditoría y Reparación GA4 y GTM',
+            opt_sprint2: 'Sprint: Base de Reporteo Automatizado en 30 Días',
+            lbl_notes: 'Stack Analítico, Objetivos de Reporteo y Alcance',
+            preset_tracking_btn: '+ Alcance GA4 / GTM / Adobe',
+            preset_automation_btn: '+ Alcance dbt / BigQuery / BI',
+            ph_notes: 'Comparte tus prioridades de medición en GA4 / Adobe Analytics / GTM, stack BigQuery/dbt/LookML/Tableau u objetivos de automatización...',
+            btn_send_gmail: 'Enviar por Gmail Web',
+            btn_send_mailapp: 'App de Correo',
+            btn_copy_brief: 'Copiar Brief',
+            btn_copied_brief: '¡Copiado!',
+            builder_footer_note: 'Abre tu correo dirigido directamente a <strong class="text-slate-700 dark:text-slate-300">mzafatle@mzconsulting92.com</strong> con el esquema y alcance seleccionados.',
+            footer_tagline: 'Analítica eCommerce (GA4, Adobe Analytics, GTM) e Ingeniería de Reporteo Automatizado • Miami, FL',
+            preset_tracking_text: 'Stack: GA4 / GTM / Adobe Analytics\nObjetivos: Auditar embudo de checkout y deduplicación de compras, verificar Consent Mode v2 / reglas de atribución y conciliar telemetría con órdenes.\nPlazo estimado: ',
+            preset_automation_text: 'Stack: BigQuery / dbt / Looker o Tableau o Power BI\nObjetivos: Automatizar reportes de órdenes, devoluciones, pauta, MER/nCAC, LTV por cohorte y margen sin hojas de cálculo manuales.\nPlazo estimado: ',
+            mail_subject_prefix: 'Consulta MZConsulting92',
+            mail_lbl_name: 'Nombre',
+            mail_lbl_org: 'Empresa / Agencia',
+            mail_lbl_option: 'Opción de Colaboración',
+            mail_lbl_scope: 'Brief de Proyecto y Alcance'
+          }
+        };
+
+        const caseData = {
+          revenue_mer: {
+            en: {
+              badge: 'OUTCOME: 12+ HRS/WK SAVED • 100% P&L-RECONCILED MER',
+              title: 'Automated MER & Net Revenue Operations',
+              summary: 'Replaced fragmented Monday-morning ad platform CSV exports with an automated BigQuery + dbt + LookML pipeline reconciling net storefront orders (after discounts and refunds) against paid media spend.',
+              outcome: 'Eliminated 12+ hours/week of manual reporting prep, cut Monday trading close from 6 hours to automated 7:00 AM delivery, and stopped ad-spend over-allocation driven by inflated platform-reported ROAS.',
+              chartHeading: 'Net Revenue ($K) & Blended MER Ratio vs. Ad Spend ($K)',
+              codeDesc: 'Production dbt mart unifying net commerce revenue and paid media spend with automated schema tests and LookML measure logic.',
+              kpis: [
+                { label: 'Manual Prep Saved', value: '12+ hrs/wk', accent: 'text-teal-700 dark:text-teal-400' },
+                { label: 'Blended MER', value: '4.1x', accent: 'text-slate-900 dark:text-white' },
+                { label: 'P&L Variance', value: '<0.5%', accent: 'text-emerald-700 dark:text-emerald-400' }
+              ],
+              bullets: [
+                'Business Impact: Growth and finance teams scale winning campaigns using true net-of-refund MER and nCAC rather than inflated ad-manager ROAS.',
+                'Governance: Automated dbt not-null/uniqueness tests and Git CI/CD prevent broken spend feeds from reaching executive scorecards.',
+                'Delivery: Live LookML semantic layer powers identical KPIs across Looker Core, Tableau, and Monday trading briefs.'
+              ],
+              tableHeaders: ['Business Metric', 'Before Automation', 'After Implementation'],
+              rows: [
+                ['Weekly Reporting Prep', '12+ hrs manual CSV stitching', '0 hrs — automated 7:00 AM refresh'],
+                ['Blended MER (90d)', 'Disputed across Meta/Google/Finance', '4.1x single governed definition'],
+                ['Net Revenue Accuracy', 'Gross platform numbers (+14% drift)', '$1.36M reconciled net of refunds']
+              ],
+              seriesLabels: { '90d': ['Month 1', 'Month 2', 'Month 3'], '30d': ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'] },
+              datasetsLabels: ['Net Revenue ($K)', 'Ad Spend ($K)', 'Blended MER (x)']
+            },
+            es: {
+              badge: 'RESULTADO: +12 HRS/SEM AHORRADAS • MER CONCILIADO CON P&L',
+              title: 'Operaciones Automatizadas de MER e Ingresos Netos',
+              summary: 'Reemplazo de exportaciones CSV manuales de plataformas publicitarias por un pipeline automatizado en BigQuery + dbt + LookML que concilia órdenes netas (tras descuentos y devoluciones) contra inversión en pauta.',
+              outcome: 'Se eliminaron más de 12 horas/semana de preparación manual, se redujo el cierre comercial del lunes a entrega automática a las 7:00 AM y se frenó la sobreasignación de pauta por ROAS inflado.',
+              chartHeading: 'Ingresos Netos ($K) y Ratio MER Combinado vs. Pauta ($K)',
+              codeDesc: 'Modelo productivo dbt que unifica ingresos netos y gasto publicitario con pruebas automatizadas y lógica de métricas en LookML.',
+              kpis: [
+                { label: 'Tiempo Ahorrado', value: '+12 hrs/sem', accent: 'text-teal-700 dark:text-teal-400' },
+                { label: 'MER Combinado', value: '4.1x', accent: 'text-slate-900 dark:text-white' },
+                { label: 'Varianza P&L', value: '<0.5%', accent: 'text-emerald-700 dark:text-emerald-400' }
+              ],
+              bullets: [
+                'Impacto Comercial: Crecimiento y finanzas escalan campañas ganadoras usando MER y nCAC netos reales en lugar del ROAS inflado de plataformas.',
+                'Gobernanza: Pruebas automatizadas en dbt y Git CI/CD evitan que datos defectuosos lleguen a los tableros ejecutivos.',
+                'Entrega: Capa semántica LookML activa con KPIs idénticos en Looker Core, Tableau y reportes semanales.'
+              ],
+              tableHeaders: ['Métrica de Negocio', 'Antes de Automatizar', 'Después de Implementar'],
+              rows: [
+                ['Preparación Semanal', '+12 hrs armando CSVs manuales', '0 hrs — actualización automática 7:00 AM'],
+                ['MER Combinado (90d)', 'Discrepancias entre Meta/Google/Finanzas', '4.1x definición única gobernada'],
+                ['Precisión Ingreso Neto', 'Cifras brutas de plataforma (+14% desvío)', '$1.36M conciliado neto de devoluciones']
+              ],
+              seriesLabels: { '90d': ['Mes 1', 'Mes 2', 'Mes 3'], '30d': ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'] },
+              datasetsLabels: ['Ingresos Netos ($K)', 'Inversión Pauta ($K)', 'MER Combinado (x)']
+            },
+            chartType: 'bar',
+            codeFile: 'models/marts/commerce/fct_daily_mer_and_revenue.sql (dbt + LookML)',
+            codeSnippet: `/* dbt model: fct_daily_mer_and_revenue.sql */
+with orders_net as (
+  select
+    cast(order_created_at_utc as date) as report_date,
+    channel_group,
+    sum(gross_merchandise_value) as gross_gmv,
+    sum(discounts_amount + refunds_amount) as contra_revenue,
+    sum(gross_merchandise_value - discounts_amount - refunds_amount) as net_revenue,
+    count(distinct case when is_new_customer then order_id end) as new_customer_orders
+  from {{ ref('stg_commerce_orders') }}
+  where order_status = 'paid'
+  group by 1, 2
+),
+paid_spend as (
+  select
+    cast(spend_date as date) as report_date,
+    channel_group,
+    sum(ad_spend_usd) as ad_spend_usd
+  from {{ ref('stg_paid_media_spend') }}
+  group by 1, 2
+)
+select
+  o.report_date,
+  o.channel_group,
+  o.net_revenue,
+  coalesce(s.ad_spend_usd, 0) as ad_spend_usd,
+  safe_divide(o.net_revenue, nullif(s.ad_spend_usd, 0)) as blended_mer,
+  safe_divide(s.ad_spend_usd, nullif(o.new_customer_orders, 0)) as ncac_usd
+from orders_net o
+left join paid_spend s using (report_date, channel_group);
+
+/* LookML Semantic Layer Measure */
+# measure: blended_mer { type: number, value_format_name: "decimal_2", sql: "SAFE_DIVIDE(SUM(\${net_revenue}), NULLIF(SUM(\${ad_spend_usd}), 0))" ;; }`,
+            series: {
+              '90d': {
+                all: { rev: [415, 452, 495], spend: [104, 110, 118], mer: [3.99, 4.11, 4.19] },
+                paid: { rev: [235, 258, 284], spend: [88, 94, 101], mer: [2.67, 2.74, 2.81] },
+                retention: { rev: [180, 194, 211], spend: [16, 16, 17], mer: [11.25, 12.12, 12.41] }
+              },
+              '30d': {
+                all: { rev: [114, 121, 127, 133], spend: [28, 29, 31, 32], mer: [4.07, 4.17, 4.10, 4.16] },
+                paid: { rev: [64, 68, 72, 76], spend: [24, 25, 26, 27], mer: [2.67, 2.72, 2.77, 2.81] },
+                retention: { rev: [50, 53, 55, 57], spend: [4, 4, 5, 5], mer: [12.50, 13.25, 11.00, 11.40] }
+              }
+            }
+          },
+          funnel_ga4: {
+            en: {
+              badge: 'OUTCOME: 18% REVENUE INFLATION FIXED • +11% CHECKOUT CONVERSION',
+              title: 'GA4 & Adobe Telemetry Recovery + Funnel Lift',
+              summary: 'Remediated duplicate purchase firing, broken cross-domain checkout attribution, and unmapped Adobe Analytics eVars/props while pairing raw BigQuery exports with order reconciliation.',
+              outcome: 'Eliminated an 18% duplicate-order inflation skewing Smart Bidding algorithms, cut telemetry-to-ERP variance from 16% to 1.8%, and surfaced a mobile checkout drop-off whose fix lifted checkout completion by +11%.',
+              chartHeading: 'Checkout Funnel Progression & Telemetry Health (%)',
+              codeDesc: 'Representative GTM/GA4 ecommerce dataLayer payload alongside Adobe Analytics eVar/prop/event and processing rule mapping.',
+              kpis: [
+                { label: 'Order Variance', value: '16% → 1.8%', accent: 'text-teal-700 dark:text-teal-400' },
+                { label: 'Checkout Lift', value: '+11.2%', accent: 'text-emerald-700 dark:text-emerald-400' },
+                { label: 'Event Dedupe', value: '99.4%', accent: 'text-slate-900 dark:text-white' }
+              ],
+              bullets: [
+                'Business Impact: Restored clean conversion signals to Google/Meta ad algorithms and uncovered a payment-step drop-off hurting mobile conversion.',
+                'Governance: Enforced strict transaction_id deduplication, Consent Mode v2, and standardized Adobe eVars/props/events.',
+                'Delivery: Activated raw GA4-to-BigQuery export with automated daily order-reconciliation alerts.'
+              ],
+              tableHeaders: ['Diagnostic Area', 'Before Audit', 'Business Outcome'],
+              rows: [
+                ['Purchase Deduplication', '18% duplicate fires on reload', '99.4% clean — accurate ad bidding'],
+                ['Telemetry vs. Order Recon', '16.0% gap vs. backend ERP', '1.8% variance — trusted by finance'],
+                ['Checkout Funnel Visibility', 'Blind cross-domain drop-off', '+11.2% checkout completion after fix']
+              ],
+              seriesLabels: { '90d': ['view_item', 'add_to_cart', 'begin_checkout', 'purchase'], '30d': ['view_item', 'add_to_cart', 'begin_checkout', 'purchase'] },
+              datasetsLabels: ['Funnel Progression (%)', 'Telemetry / Dedupe Health (%)']
+            },
+            es: {
+              badge: 'RESULTADO: 18% INFLACIÓN CORREGIDA • +11% CONVERSIÓN CHECKOUT',
+              title: 'Recuperación de Telemetría GA4 y Adobe + Mejora de Embudo',
+              summary: 'Corrección de compras duplicadas, atribución rota en checkout cross-domain y variables eVars/props sin mapear en Adobe Analytics, integrando exportación cruda a BigQuery y conciliación de órdenes.',
+              outcome: 'Se eliminó una inflación del 18% por órdenes duplicadas que distorsionaba Smart Bidding, se redujo la brecha contra ERP del 16% al 1.8% y se corrigió una caída móvil elevando el checkout +11%.',
+              chartHeading: 'Progresión del Embudo de Checkout y Salud de Telemetría (%)',
+              codeDesc: 'Ejemplo representativo de payload dataLayer GTM/GA4 junto con mapeo de variables eVar/prop/event y reglas en Adobe Analytics.',
+              kpis: [
+                { label: 'Varianza Órdenes', value: '16% → 1.8%', accent: 'text-teal-700 dark:text-teal-400' },
+                { label: 'Alza Checkout', value: '+11.2%', accent: 'text-emerald-700 dark:text-emerald-400' },
+                { label: 'Deduplicación', value: '99.4%', accent: 'text-slate-900 dark:text-white' }
+              ],
+              bullets: [
+                'Impacto Comercial: Señales limpias de conversión para Google/Meta Ads y detección de abandono en el paso de pago móvil.',
+                'Gobernanza: Deduplicación estricta por transaction_id, Consent Mode v2 y estandarización de eVars/props/events en Adobe.',
+                'Entrega: Exportación cruda GA4-a-BigQuery con alertas diarias automatizadas de conciliación de órdenes.'
+              ],
+              tableHeaders: ['Área de Diagnóstico', 'Antes de Auditoría', 'Resultado de Negocio'],
+              rows: [
+                ['Deduplicación de Compras', '18% disparos duplicados al recargar', '99.4% limpio — pujas publicitarias precisas'],
+                ['Conciliación vs. Órdenes', '16.0% brecha contra ERP', '1.8% varianza — cifras validadas por finanzas'],
+                ['Visibilidad de Checkout', 'Punto ciego en flujo cross-domain', '+11.2% finalización de checkout tras ajuste']
+              ],
+              seriesLabels: { '90d': ['view_item', 'add_to_cart', 'begin_checkout', 'purchase'], '30d': ['view_item', 'add_to_cart', 'begin_checkout', 'purchase'] },
+              datasetsLabels: ['Progresión Embudo (%)', 'Salud Telemetría / Dedupe (%)']
+            },
+            chartType: 'bar',
+            codeFile: 'gtm_ga4_adobe_schema.json / processing_spec (Event & Variable Mapping)',
+            codeSnippet: `// 1. GTM dataLayer -> GA4 eCommerce Schema (Deduplicated purchase)
+window.dataLayer.push({
+  event: 'purchase',
+  consent_mode_v2: { analytics_storage: 'granted', ad_user_data: 'granted' },
+  ecommerce: {
+    transaction_id: 'ORD-98412', // Deduplicated against commerce order ID
+    currency: 'USD',
+    value: 168.00,
+    coupon: 'VIP15',
+    items: [{ item_id: 'SKU-402', item_name: 'Merino Travel Kit', price: 168.00, quantity: 1 }]
+  }
+});
+
+// 2. Adobe Analytics Variable & Processing Rule Mapping
+// eVar10  -> Marketing Channel / Campaign Tracking Code (Allocation: Most Recent, Expire: Purchase)
+// eVar24  -> Checkout Step & Payment Method | prop12 -> Page / Funnel Step Name
+// event1  -> Product Views (view_item) | event2 -> Cart Additions (add_to_cart)
+// event3  -> Checkout Starts (begin_checkout) | event10 -> Verified Net Orders (reconciled)`,
+            series: {
+              '90d': {
+                all: { rate: [100, 14.2, 5.5, 2.9], health: [99.8, 99.1, 98.7, 99.4] },
+                paid: { rate: [100, 12.8, 4.9, 2.5], health: [99.6, 98.9, 98.4, 99.2] },
+                retention: { rate: [100, 16.5, 6.7, 3.8], health: [99.9, 99.4, 99.1, 99.6] }
+              },
+              '30d': {
+                all: { rate: [100, 14.8, 5.8, 3.1], health: [99.9, 99.3, 99.0, 99.5] },
+                paid: { rate: [100, 13.4, 5.2, 2.7], health: [99.7, 99.0, 98.7, 99.3] },
+                retention: { rate: [100, 17.0, 7.0, 4.0], health: [99.9, 99.5, 99.2, 99.7] }
+              }
+            }
+          },
+          ltv_cohort: {
+            en: {
+              badge: 'OUTCOME: +22% 90-DAY LTV • FASTER CAC PAYBACK',
+              title: 'Repeat Cohort LTV & Payback Optimization',
+              summary: 'Built automated dbt customer cohort models tracking cumulative net revenue and repeat order velocity across 30, 60, and 90-day windows by acquisition channel and first-order SKU.',
+              outcome: 'Identified high-LTV hero SKUs and triggered a Day-25 replenishment email/SMS flow—lifting 90-day repeat revenue by +22% and shortening new-customer CAC payback from 68 days to 44 days.',
+              chartHeading: 'Cumulative Repeat Cohort LTV ($) & Repeat Rate (%)',
+              codeDesc: 'Cohort retention and cumulative LTV SQL model tracking 30/60/90-day net order value from first purchase.',
+              kpis: [
+                { label: '90-Day LTV Lift', value: '+22%', accent: 'text-teal-700 dark:text-teal-400' },
+                { label: 'CAC Payback', value: '44 Days', accent: 'text-emerald-700 dark:text-emerald-400' },
+                { label: '90d Repeat Rate', value: '34.8%', accent: 'text-slate-900 dark:text-white' }
+              ],
+              bullets: [
+                'Business Impact: Shifted paid acquisition budget toward entry products with 2.1x higher 90-day repeat conversion.',
+                'Retention Trigger: Pinpointed the exact Day 24–32 reorder drop-off window so CRM could automate replenishment offers.',
+                'Delivery: Automated cohort tables feed Looker Core and Tableau retention views with zero manual SQL pulls.'
+              ],
+              tableHeaders: ['Cohort Horizon', 'Cumulative LTV', 'Commercial Impact'],
+              rows: [
+                ['Day 30', '$94 (18.5% repeat)', 'Captures initial post-purchase reorder wave'],
+                ['Day 60', '$124 (27.4% repeat)', 'Full nCAC payback achieved by Day 44'],
+                ['Day 90', '$152 (34.8% repeat)', '+22% LTV expansion vs. prior baseline']
+              ],
+              seriesLabels: { '90d': ['Day 0', 'Day 30', 'Day 60', 'Day 90'], '30d': ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'] },
+              datasetsLabels: ['Cumulative LTV ($)', 'Repeat Order Rate (%)']
+            },
+            es: {
+              badge: 'RESULTADO: +22% LTV A 90 DÍAS • RECUPERACIÓN RÁPIDA DE CAC',
+              title: 'Optimización de LTV por Cohorte y Payback de Adquisición',
+              summary: 'Modelos automatizados de cohortes de clientes en dbt que miden ingresos netos acumulados y velocidad de recompra a 30, 60 y 90 días por canal de adquisición y SKU inicial.',
+              outcome: 'Se identificaron SKUs de entrada con alto LTV y se activó un flujo de reposición Email/SMS al día 25—elevando los ingresos recurrentes a 90 días en +22% y reduciendo el payback de CAC de 68 a 44 días.',
+              chartHeading: 'LTV Acumulado por Cohorte ($) y Tasa de Recompra (%)',
+              codeDesc: 'Modelo SQL de retención y LTV acumulado que rastrea el valor neto de órdenes a 30, 60 y 90 días desde la primera compra.',
+              kpis: [
+                { label: 'Alza LTV 90d', value: '+22%', accent: 'text-teal-700 dark:text-teal-400' },
+                { label: 'Payback CAC', value: '44 Días', accent: 'text-emerald-700 dark:text-emerald-400' },
+                { label: 'Recompra 90d', value: '34.8%', accent: 'text-slate-900 dark:text-white' }
+              ],
+              bullets: [
+                'Impacto Comercial: Reasignación de presupuesto hacia productos de entrada con 2.1x mayor recompra a 90 días.',
+                'Disparador de Retención: Identificación exacta de la ventana de caída entre los días 24 y 32 para automatizar ofertas CRM.',
+                'Entrega: Tablas automatizadas de cohortes conectadas a Looker Core y Tableau sin consultas SQL manuales.'
+              ],
+              tableHeaders: ['Horizonte Cohorte', 'LTV Acumulado', 'Impacto Comercial'],
+              rows: [
+                ['Día 30', '$94 (18.5% recompra)', 'Captura la primera ola de reorden post-compra'],
+                ['Día 60', '$124 (27.4% recompra)', 'Recuperación completa de nCAC al Día 44'],
+                ['Día 90', '$152 (34.8% recompra)', '+22% expansión de LTV frente a línea base']
+              ],
+              seriesLabels: { '90d': ['Día 0', 'Día 30', 'Día 60', 'Día 90'], '30d': ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'] },
+              datasetsLabels: ['LTV Acumulado ($)', 'Tasa de Recompra (%)']
+            },
+            chartType: 'line',
+            codeFile: 'models/marts/commerce/fct_customer_cohort_ltv.sql (dbt Cohort Model)',
+            codeSnippet: `/* dbt model: fct_customer_cohort_ltv.sql */
+with first_order as (
+  select
+    customer_id,
+    date_trunc(cast(min(order_created_at_utc) as date), month) as cohort_month,
+    min(order_created_at_utc) as first_order_at
+  from {{ ref('stg_commerce_orders') }}
+  where order_status = 'paid'
+  group by 1
+),
+order_horizons as (
+  select
+    f.cohort_month,
+    o.customer_id,
+    date_diff(cast(o.order_created_at_utc as date), cast(f.first_order_at as date), day) as days_since_first_order,
+    o.net_order_value
+  from first_order f
+  join {{ ref('stg_commerce_orders') }} o
+    on f.customer_id = o.customer_id
+   and o.order_status = 'paid'
+)
+select
+  cohort_month,
+  count(distinct customer_id) as cohort_customers,
+  round(sum(case when days_since_first_order <= 30 then net_order_value else 0 end) / count(distinct customer_id), 2) as ltv_30d,
+  round(sum(case when days_since_first_order <= 60 then net_order_value else 0 end) / count(distinct customer_id), 2) as ltv_60d,
+  round(sum(case when days_since_first_order <= 90 then net_order_value else 0 end) / count(distinct customer_id), 2) as ltv_90d
+from order_horizons
+group by 1
+order by 1 desc;`,
+            series: {
+              '90d': {
+                all: { ltv: [76, 94, 124, 152], repeatPct: [0, 18.5, 27.4, 34.8] },
+                paid: { ltv: [72, 87, 114, 138], repeatPct: [0, 15.2, 23.1, 29.6] },
+                retention: { ltv: [82, 105, 139, 172], repeatPct: [0, 23.8, 34.2, 42.5] }
+              },
+              '30d': {
+                all: { ltv: [76, 81, 88, 94], repeatPct: [4.2, 9.1, 14.0, 18.5] },
+                paid: { ltv: [72, 76, 82, 87], repeatPct: [3.1, 7.0, 11.4, 15.2] },
+                retention: { ltv: [82, 89, 97, 105], repeatPct: [6.0, 12.4, 18.2, 23.8] }
+              }
+            }
+          },
+          margin_waterfall: {
+            en: {
+              badge: 'OUTCOME: +420 BPS CONTRIBUTION MARGIN • ZERO UNPROFITABLE PROMOS',
+              title: 'Contribution Margin & Promo Variance Protection',
+              summary: 'Integrated SKU-level landed COGS, 3PL pick-pack/shipping costs, discount codes, refunds, and allocated ad spend into an order-level contribution profit model.',
+              outcome: 'Exposed that 3 evergreen promo codes and heavyweight free-shipping tiers were eroding net margin on 28% of orders—re-tiering free-shipping thresholds expanded contribution margin by +420 bps ($48K/quarter).',
+              chartHeading: 'Contribution Margin Bridge ($K) from Gross Sales to Contribution Profit',
+              codeDesc: 'Order-level margin calculation bridging gross revenue, discounts, refunds, COGS, shipping, and media spend.',
+              kpis: [
+                { label: 'Margin Expansion', value: '+420 bps', accent: 'text-teal-700 dark:text-teal-400' },
+                { label: 'Contrib. Profit', value: '$148K', accent: 'text-emerald-700 dark:text-emerald-400' },
+                { label: 'Contrib. Margin', value: '33.4%', accent: 'text-slate-900 dark:text-white' }
+              ],
+              bullets: [
+                'Business Impact: Stopped scaling high-revenue/negative-margin bundles and raised free-shipping AOV threshold profitably.',
+                'Unit Economics Governance: Decomposes promo discounting, COGS drift, and 3PL shipping rates at the SKU and order level.',
+                'Delivery: Gives founders, merchandisers, and finance leaders real-time contribution profit visibility in Tableau, Looker, or Power BI.'
+              ],
+              tableHeaders: ['P&L Bridge Line', 'Sample Period ($K)', 'Decision Unlocked'],
+              rows: [
+                ['Net Revenue', '$443K (after -$52K disc/refunds)', 'Flags margin-dilutive coupon stacking immediately'],
+                ['COGS & Fulfillment', '-$191K (66.5% gross margin)', 'Pinpoints overweight 3PL shipping zones'],
+                ['Contribution Profit', '$148K (33.4% net margin)', '+420 bps margin gain after threshold adjustment']
+              ],
+              seriesLabels: { '90d': ['Gross Sales', 'Disc/Refunds', 'COGS & Ship', 'Ad Spend', 'Contrib. Profit'], '30d': ['Gross Sales', 'Disc/Refunds', 'COGS & Ship', 'Ad Spend', 'Contrib. Profit'] },
+              datasetsLabels: ['Margin Bridge ($K)']
+            },
+            es: {
+              badge: 'RESULTADO: +420 PBS MARGEN CONTRIBUCIÓN • CERO PROMOS NO RENTABLES',
+              title: 'Protección de Margen de Contribución y Gobernanza de Descuentos',
+              summary: 'Integración de COGS por SKU, costos logísticos 3PL/envío, códigos de descuento, devoluciones y gasto publicitario asignado en un modelo de utilidad de contribución por orden.',
+              outcome: 'Se detectó que 3 códigos promocionales permanentes y envíos gratis pesados erosionaban el margen neto en el 28% de las órdenes—ajustar umbrales elevó el margen en +420 pbs ($48K/trimestre).',
+              chartHeading: 'Puente de Margen de Contribución ($K) de Ventas Brutas a Utilidad',
+              codeDesc: 'Cálculo de margen por orden conectando ingresos brutos, descuentos, devoluciones, COGS, envío y gasto en pauta.',
+              kpis: [
+                { label: 'Alza de Margen', value: '+420 pbs', accent: 'text-teal-700 dark:text-teal-400' },
+                { label: 'Utilidad Contrib.', value: '$148K', accent: 'text-emerald-700 dark:text-emerald-400' },
+                { label: 'Margen Neto', value: '33.4%', accent: 'text-slate-900 dark:text-white' }
+              ],
+              bullets: [
+                'Impacto Comercial: Se detuvo el escalado de paquetes con altos ingresos pero margen negativo y se optimizó el umbral de envío gratis.',
+                'Gobernanza de Unit Economics: Desglose de descuentos, variación de COGS y tarifas 3PL a nivel de SKU y orden.',
+                'Entrega: Visibilidad en tiempo real de utilidad de contribución en Tableau, Looker o Power BI.'
+              ],
+              tableHeaders: ['Línea Puente P&L', 'Periodo Muestra ($K)', 'Decisión Habilitada'],
+              rows: [
+                ['Ingresos Netos', '$443K (tras -$52K desc/devol.)', 'Detecta acumulación de cupones que diluyen margen'],
+                ['COGS y Logística', '-$191K (66.5% margen bruto)', 'Identifica zonas 3PL con sobrepeso de envío'],
+                ['Utilidad Contribución', '$148K (33.4% margen neto)', '+420 pbs de ganancia tras ajustar umbral']
+              ],
+              seriesLabels: { '90d': ['Ventas Brutas', 'Desc/Devol.', 'COGS y Envío', 'Pauta', 'Utilidad Contrib.'], '30d': ['Ventas Brutas', 'Desc/Devol.', 'COGS y Envío', 'Pauta', 'Utilidad Contrib.'] },
+              datasetsLabels: ['Puente de Margen ($K)']
+            },
+            chartType: 'bar',
+            codeFile: 'models/marts/finance/fct_order_contribution_margin.sql (Margin & Variance)',
+            codeSnippet: `/* dbt model: fct_order_contribution_margin.sql */
+select
+  order_id,
+  cast(order_created_at_utc as date) as order_date,
+  gross_merchandise_value,
+  discounts_amount,
+  refunds_amount,
+  (gross_merchandise_value - discounts_amount - refunds_amount) as net_revenue,
+  unit_cogs_amount,
+  shipping_and_fulfillment_cost,
+  allocated_paid_media_cost,
+  (
+    (gross_merchandise_value - discounts_amount - refunds_amount)
+    - unit_cogs_amount
+    - shipping_and_fulfillment_cost
+    - allocated_paid_media_cost
+  ) as contribution_margin_usd
+from {{ ref('int_order_economics_joined') }};`,
+            series: {
+              '90d': {
+                all: { bridge: [495, -52, -191, -104, 148] },
+                paid: { bridge: [284, -31, -112, -88, 53] },
+                retention: { bridge: [211, -21, -79, -16, 95] }
+              },
+              '30d': {
+                all: { bridge: [165, -17, -64, -35, 49] },
+                paid: { bridge: [95, -10, -37, -29, 19] },
+                retention: { bridge: [70, -7, -27, -6, 30] }
+              }
+            }
+          }
+        };
+
+        let currentLang = 'en';
+        let activeCaseKey = 'revenue_mer';
+        let chartInstance = null;
+
+        const langToggleBtn = document.getElementById('langToggleBtn');
+        const langBadge = document.getElementById('langBadge');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const codeDrawer = document.getElementById('codeDrawer');
+        const toggleCodeBtn = document.getElementById('toggleCodeBtn');
+        const toggleCodeLabel = document.getElementById('toggleCodeLabel');
+        const copyCodeBtn = document.getElementById('copyCodeBtn');
+
+        function syncThemeIcons() {
+          const isDark = document.documentElement.classList.contains('dark');
+          if (sunIcon && moonIcon) {
+            sunIcon.classList.toggle('hidden', !isDark);
+            moonIcon.classList.toggle('hidden', isDark);
+          }
+          if (themeToggleBtn && translations[currentLang]) {
+            themeToggleBtn.title = isDark
+              ? translations[currentLang].theme_btn_title_dark
+              : translations[currentLang].theme_btn_title_light;
+          }
+        }
+
+        function applyLanguage(lang) {
+          currentLang = lang;
+          document.documentElement.lang = lang;
+          if (langBadge) {
+            langBadge.textContent = lang === 'en' ? 'ES / EN' : 'EN / ES';
+          }
+          const dict = translations[lang];
+          if (!dict) return;
+
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key] !== undefined) {
+              el.innerHTML = dict[key];
+            }
+          });
+
+          document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (dict[key] !== undefined) {
+              el.setAttribute('placeholder', dict[key]);
+            }
+          });
+
+          if (toggleCodeLabel && codeDrawer) {
+            const isHidden = codeDrawer.classList.contains('hidden');
+            toggleCodeLabel.textContent = isHidden ? dict.code_show : dict.code_hide;
+          }
+          if (copyCodeBtn) {
+            copyCodeBtn.textContent = dict.copy_snippet;
+          }
+
+          syncThemeIcons();
+          renderCaseStudy();
+          updateDirectEmailLinks();
+        }
+
+        if (langToggleBtn) {
+          langToggleBtn.addEventListener('click', () => {
+            applyLanguage(currentLang === 'en' ? 'es' : 'en');
+          });
+        }
+
+        syncThemeIcons();
+        if (themeToggleBtn) {
+          themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {
+              localStorage.setItem('mz_theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            syncThemeIcons();
+            renderCaseStudy();
+          });
+        }
+
+        // Click-to-reveal phone number
+        const revealPhoneBtn = document.getElementById('revealPhoneBtn');
+        const phoneSlot = document.getElementById('phoneSlot');
+        if (revealPhoneBtn && phoneSlot) {
+          revealPhoneBtn.addEventListener('click', () => {
+            const area = '239';
+            const prefix = '478';
+            const line = '1838';
+            const formatted = `(${area}) ${prefix}-${line}`;
+            phoneSlot.innerHTML = `<a href="tel:+1${area}${prefix}${line}" class="text-teal-700 dark:text-teal-400 hover:underline font-medium">${formatted}</a>`;
+          });
+        }
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+          mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+          });
+          mobileMenu.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+          });
+        }
+
+        const timeframeSelect = document.getElementById('timeframeSelect');
+        const channelSelect = document.getElementById('channelSelect');
+        const caseBadge = document.getElementById('caseBadge');
+        const caseTitle = document.getElementById('caseTitle');
+        const caseSummary = document.getElementById('caseSummary');
+        const caseOutcome = document.getElementById('caseOutcome');
+        const caseKpis = document.getElementById('caseKpis');
+        const caseBullets = document.getElementById('caseBullets');
+        const chartHeading = document.getElementById('chartHeading');
+        const caseTableHead = document.getElementById('caseTableHead');
+        const caseTableBody = document.getElementById('caseTableBody');
+        const codeFileLabel = document.getElementById('codeFileLabel');
+        const codeDescLabel = document.getElementById('codeDescLabel');
+        const codeBlockContent = document.getElementById('codeBlockContent');
+        const chartCanvas = document.getElementById('caseChart');
+
+        function renderCaseStudy() {
+          const item = caseData[activeCaseKey];
+          if (!item || !timeframeSelect || !channelSelect) return;
+          const loc = item[currentLang] || item.en;
+
+          const isDark = document.documentElement.classList.contains('dark');
+          const gridColor = isDark ? '#1e293b' : '#f1f5f9';
+          const tickColor = isDark ? '#94a3b8' : '#475569';
+          const primaryBar = isDark ? '#38bdf8' : '#0f172a';
+
+          const tf = timeframeSelect.value;
+          const ch = channelSelect.value;
+
+          if (caseBadge) caseBadge.textContent = loc.badge;
+          if (caseTitle) caseTitle.textContent = loc.title;
+          if (caseSummary) caseSummary.textContent = loc.summary;
+          if (caseOutcome) caseOutcome.textContent = loc.outcome;
+          if (chartHeading) chartHeading.textContent = loc.chartHeading;
+
+          if (codeFileLabel) codeFileLabel.textContent = item.codeFile;
+          if (codeDescLabel) codeDescLabel.textContent = loc.codeDesc;
+          if (codeBlockContent) codeBlockContent.textContent = item.codeSnippet;
+
+          if (caseKpis) {
+            caseKpis.innerHTML = loc.kpis.map((kpi) => `
+              <div class="rounded-xl border border-stone-200 dark:border-slate-800 bg-stone-50/80 dark:bg-slate-800/60 p-3">
+                <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">${kpi.label}</p>
+                <p class="text-base sm:text-lg font-extrabold ${kpi.accent} mt-0.5">${kpi.value}</p>
+              </div>
+            `).join('');
+          }
+
+          if (caseBullets) {
+            caseBullets.innerHTML = loc.bullets.map((b) => `
+              <li class="flex items-start gap-2">
+                <span class="text-teal-700 dark:text-teal-400 font-bold">•</span>
+                <span>${b}</span>
+              </li>
+            `).join('');
+          }
+
+          if (caseTableHead) {
+            caseTableHead.innerHTML = `<tr>${loc.tableHeaders.map((h) => `<th class="px-3.5 py-2.5">${h}</th>`).join('')}</tr>`;
+          }
+          if (caseTableBody) {
+            caseTableBody.innerHTML = loc.rows.map((row) => `
+              <tr>
+                <td class="px-3.5 py-2.5 font-medium text-slate-800 dark:text-slate-100">${row[0]}</td>
+                <td class="px-3.5 py-2.5 font-mono text-xs text-slate-600 dark:text-slate-400">${row[1]}</td>
+                <td class="px-3.5 py-2.5 font-medium text-teal-800 dark:text-teal-300">${row[2]}</td>
+              </tr>
+            `).join('');
+          }
+
+          if (!chartCanvas || typeof Chart === 'undefined') return;
+
+          const slice = item.series[tf][ch];
+          const xLabels = loc.seriesLabels[tf];
+          const dsLabels = loc.datasetsLabels;
+
+          if (chartInstance) {
+            chartInstance.destroy();
+          }
+
+          const ctx = chartCanvas.getContext('2d');
+          let datasets = [];
+          let scalesConfig = {
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },
+            x: { grid: { display: false }, ticks: { color: tickColor } }
+          };
+
+          if (activeCaseKey === 'revenue_mer') {
+            datasets = [
+              {
+                label: dsLabels[0],
+                data: slice.rev,
+                backgroundColor: primaryBar,
+                borderRadius: 6,
+                yAxisID: 'y'
+              },
+              {
+                label: dsLabels[1],
+                data: slice.spend,
+                backgroundColor: '#5eead4',
+                borderRadius: 6,
+                yAxisID: 'y'
+              },
+              {
+                label: dsLabels[2],
+                data: slice.mer,
+                type: 'line',
+                borderColor: '#14b8a6',
+                backgroundColor: '#14b8a6',
+                tension: 0.3,
+                yAxisID: 'y1'
+              }
+            ];
+            scalesConfig = {
+              y: { beginAtZero: true, position: 'left', grid: { color: gridColor }, ticks: { color: tickColor, callback: (v) => '$' + v + 'K' } },
+              y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: tickColor, callback: (v) => v + 'x' } },
+              x: { grid: { display: false }, ticks: { color: tickColor } }
+            };
+          } else if (activeCaseKey === 'funnel_ga4') {
+            datasets = [
+              {
+                label: dsLabels[0],
+                data: slice.rate,
+                backgroundColor: primaryBar,
+                borderRadius: 6,
+                yAxisID: 'y'
+              },
+              {
+                label: dsLabels[1],
+                data: slice.health,
+                backgroundColor: '#0d9488',
+                borderRadius: 6,
+                yAxisID: 'y'
+              }
+            ];
+            scalesConfig = {
+              y: { beginAtZero: true, max: 105, grid: { color: gridColor }, ticks: { color: tickColor, callback: (v) => v + '%' } },
+              x: { grid: { display: false }, ticks: { color: tickColor } }
+            };
+          } else if (activeCaseKey === 'ltv_cohort') {
+            datasets = [
+              {
+                label: dsLabels[0],
+                data: slice.ltv,
+                borderColor: '#14b8a6',
+                backgroundColor: 'rgba(20, 184, 166, 0.14)',
+                tension: 0.35,
+                fill: true,
+                yAxisID: 'y'
+              },
+              {
+                label: dsLabels[1],
+                data: slice.repeatPct,
+                borderColor: primaryBar,
+                backgroundColor: primaryBar,
+                borderDash: [5, 5],
+                tension: 0.35,
+                yAxisID: 'y1'
+              }
+            ];
+            scalesConfig = {
+              y: { beginAtZero: true, position: 'left', grid: { color: gridColor }, ticks: { color: tickColor, callback: (v) => '$' + v } },
+              y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: tickColor, callback: (v) => v + '%' } },
+              x: { grid: { display: false }, ticks: { color: tickColor } }
+            };
+          } else {
+            const colors = slice.bridge.map((val, idx) => {
+              if (idx === 0) return primaryBar;
+              if (idx === slice.bridge.length - 1) return '#0d9488';
+              return val < 0 ? '#64748b' : '#14b8a6';
+            });
+            datasets = [
+              {
+                label: dsLabels[0],
+                data: slice.bridge,
+                backgroundColor: colors,
+                borderRadius: 6
+              }
+            ];
+            scalesConfig = {
+              y: { grid: { color: gridColor }, ticks: { color: tickColor, callback: (v) => '$' + v + 'K' } },
+              x: { grid: { display: false }, ticks: { color: tickColor } }
+            };
+          }
+
+          chartInstance = new Chart(ctx, {
+            type: item.chartType,
+            data: {
+              labels: xLabels,
+              datasets: datasets
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: { color: tickColor, boxWidth: 12, font: { size: 11, family: 'Inter' } }
+                }
+              },
+              scales: scalesConfig
+            }
+          });
+        }
+
+        document.querySelectorAll('.case-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.case-tab').forEach((t) => {
+              t.setAttribute('aria-selected', 'false');
+              t.className = 'case-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-stone-200 dark:border-slate-700 hover:border-teal-500 transition-all cursor-pointer';
+            });
+            tab.setAttribute('aria-selected', 'true');
+            tab.className = 'case-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-teal-600 text-white shadow-sm transition-all cursor-pointer';
+            activeCaseKey = tab.getAttribute('data-case');
+            renderCaseStudy();
+          });
+        });
+
+        if (timeframeSelect) timeframeSelect.addEventListener('change', renderCaseStudy);
+        if (channelSelect) channelSelect.addEventListener('change', renderCaseStudy);
+
+        if (toggleCodeBtn && codeDrawer) {
+          toggleCodeBtn.addEventListener('click', () => {
+            const isHidden = codeDrawer.classList.toggle('hidden');
+            toggleCodeBtn.setAttribute('aria-expanded', String(!isHidden));
+            const dict = translations[currentLang] || translations.en;
+            if (toggleCodeLabel) {
+              toggleCodeLabel.textContent = isHidden ? dict.code_show : dict.code_hide;
+            }
+            if (!isHidden) {
+              codeDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          });
+        }
+
+        if (copyCodeBtn && codeBlockContent) {
+          copyCodeBtn.addEventListener('click', () => {
+            const text = codeBlockContent.textContent || '';
+            const dict = translations[currentLang] || translations.en;
+            const helper = document.createElement('textarea');
+            helper.value = text;
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+              document.execCommand('copy');
+              copyCodeBtn.textContent = dict.copied_snippet;
+              setTimeout(() => {
+                copyCodeBtn.textContent = (translations[currentLang] || translations.en).copy_snippet;
+              }, 1500);
+            } catch (e) {
+              copyCodeBtn.textContent = dict.copy_snippet;
+            }
+            document.body.removeChild(helper);
+          });
+        }
+
+        renderCaseStudy();
+
+        // Scope Composer & Direct Email Link Synchronizer
+        const senderNameEl = document.getElementById('senderName');
+        const companyOrgEl = document.getElementById('companyOrg');
+        const engagementSelect = document.getElementById('engagementType');
+        const projectNotesEl = document.getElementById('projectNotes');
+        const gmailDirectBtn = document.getElementById('gmailDirectBtn');
+        const mailAppDirectBtn = document.getElementById('mailAppDirectBtn');
+        const copyBriefDirectBtn = document.getElementById('copyBriefDirectBtn');
+
+        function buildComposedBrief() {
+          const dict = translations[currentLang] || translations.en;
+          const name = senderNameEl ? senderNameEl.value.trim() : '';
+          const org = companyOrgEl ? companyOrgEl.value.trim() : '';
+          const selectedOpt = engagementSelect && engagementSelect.options[engagementSelect.selectedIndex]
+            ? engagementSelect.options[engagementSelect.selectedIndex].text.trim()
+            : (engagementSelect ? engagementSelect.value : '');
+          const notes = projectNotesEl ? projectNotesEl.value.trim() : '';
+
+          const subject = `${dict.mail_subject_prefix}: ${selectedOpt}${org ? ` — ${org}` : ''}`;
+          const lines = [];
+          if (name) lines.push(`${dict.mail_lbl_name}: ${name}`);
+          if (org) lines.push(`${dict.mail_lbl_org}: ${org}`);
+          lines.push(`${dict.mail_lbl_option}: ${selectedOpt}`);
+          lines.push('');
+          lines.push(`${dict.mail_lbl_scope}:`);
+          lines.push(notes || '...');
+          return {
+            subject,
+            body: lines.join('\n')
+          };
+        }
+
+        function updateDirectEmailLinks() {
+          const { subject, body } = buildComposedBrief();
+          const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=mzafatle@mzconsulting92.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          const mailtoUrl = `mailto:mzafatle@mzconsulting92.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          if (gmailDirectBtn) gmailDirectBtn.setAttribute('href', gmailUrl);
+          if (mailAppDirectBtn) mailAppDirectBtn.setAttribute('href', mailtoUrl);
+        }
+
+        [senderNameEl, companyOrgEl, engagementSelect, projectNotesEl].forEach((el) => {
+          if (el) {
+            el.addEventListener('input', updateDirectEmailLinks);
+            el.addEventListener('change', updateDirectEmailLinks);
+          }
+        });
+
+        document.querySelectorAll('[data-select-tier]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const val = el.getAttribute('data-select-tier');
+            if (val && engagementSelect) {
+              engagementSelect.value = val;
+              updateDirectEmailLinks();
+            }
+          });
+        });
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-preset');
+            const dict = translations[currentLang] || translations.en;
+            if (projectNotesEl) {
+              if (key === 'tracking') projectNotesEl.value = dict.preset_tracking_text;
+              if (key === 'automation') projectNotesEl.value = dict.preset_automation_text;
+              updateDirectEmailLinks();
+              projectNotesEl.focus();
+            }
+          });
+        });
+
+        updateDirectEmailLinks();
+
+        if (copyBriefDirectBtn) {
+          copyBriefDirectBtn.addEventListener('click', () => {
+            const dict = translations[currentLang] || translations.en;
+            const { subject, body } = buildComposedBrief();
+            const fullCopy = `To: mzafatle@mzconsulting92.com\nSubject: ${subject}\n\n${body}`;
+            const helper = document.createElement('textarea');
+            helper.value = fullCopy;
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+              document.execCommand('copy');
+              copyBriefDirectBtn.textContent = dict.btn_copied_brief;
+              setTimeout(() => {
+                copyBriefDirectBtn.textContent = (translations[currentLang] || translations.en).btn_copy_brief;
+              }, 1600);
+            } catch (e) {}
+            document.body.removeChild(helper);
+          });
+        }
+
+        // Copy Direct Email Button in Contact Card
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', () => {
+            const dict = translations[currentLang] || translations.en;
+            const helper = document.createElement('textarea');
+            helper.value = 'mzafatle@mzconsulting92.com';
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+              document.execCommand('copy');
+              copyEmailBtn.textContent = dict.btn_copied_email;
+              setTimeout(() => {
+                copyEmailBtn.textContent = (translations[currentLang] || translations.en).btn_copy_email;
+              }, 1600);
+            } catch (e) {}
+            document.body.removeChild(helper);
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSite);
+      } else {
+        initSite();
+      }
+    })();
+  </script>
+</body>
+</html>
